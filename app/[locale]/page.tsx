@@ -9,6 +9,7 @@ import { Pipeline } from '@/components/pipeline';
 import { ProjectExplorer } from '@/components/project-explorer';
 import { SectionHead } from '@/components/section-head';
 import { experience, focusAreas, formatMonth } from '@/lib/content/experience';
+import { product } from '@/lib/content/product';
 import { moreRepos, projects } from '@/lib/content/projects';
 import { coreStack, toolkit, ui } from '@/lib/content/ui';
 import { isLocale, type Locale } from '@/lib/i18n';
@@ -28,7 +29,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: site.name,
-    jobTitle: 'Software Engineer',
+    jobTitle: 'Full Stack Software Engineer',
     description: t.meta.description,
     url: `${siteUrl()}/${locale}`,
     email: `mailto:${site.email}`,
@@ -56,8 +57,8 @@ function Hero({ locale, resume }: { locale: Locale; resume: string | null }) {
   const sheet: [string, string][] = [
     [t.sheet.current, t.sheet.currentValue],
     [t.sheet.previously, t.sheet.previouslyValue],
+    [t.sheet.built, t.sheet.builtValue],
     [t.sheet.focus, t.sheet.focusValue],
-    [t.sheet.openTo, t.sheet.openToValue],
   ];
 
   return (
@@ -190,17 +191,66 @@ function Experience({ locale }: { locale: Locale }) {
 /* ───────────────────────── § 02 Work ───────────────────────── */
 function Work({ locale }: { locale: Locale }) {
   const t = ui[locale].work;
-  const [featured, ...rest] = projects;
+  const [featured, ...others] = projects;
+  const order = ['thoughts-manager', 'python-code-review-lab', 'surfhouseweb'];
+  const rest = [...others].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
   const caseHref = `/${locale}/projects/${featured.slug}`;
 
   return (
     <section id="work" aria-labelledby="work-title" className="shell rule-top py-16 sm:py-20 lg:py-28">
       <SectionHead id="work-title" index="02" label={t.label} title={t.title} intro={t.intro} />
 
-      {/* Featured project: larger, with real code beside it and the full flow below. */}
-      <article aria-labelledby="featured-title" className="mt-12 border-t border-ink pt-8 lg:mt-16 lg:pt-10">
+      {/* Product in production: the strongest proof, shown first. */}
+      <article aria-labelledby="product-title" className="mt-12 border-t border-ink pt-8 lg:mt-16 lg:pt-10">
         <p className="label flex flex-wrap gap-x-3" data-reveal>
-          <span className="text-signal">01 — {t.featured}</span>
+          <span className="text-signal">01 — {t.production}</span>
+          <span>{product.kind[locale]}</span>
+        </p>
+        <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-x-8">
+          <div className="lg:col-span-5" data-reveal>
+            <h3 id="product-title" className="font-serif text-[clamp(2.75rem,1.6rem+4vw,5.5rem)] leading-[0.92] font-normal tracking-[-0.03em]">
+              <a href={product.url} {...ext} className="transition-colors hover:text-signal">
+                {product.name}
+              </a>
+            </h3>
+            <p className="mt-6 max-w-[46ch] text-[1.0625rem] leading-relaxed text-ink-2">{product.tagline[locale]}</p>
+            <dl className="mt-8 border-t border-rule sm:grid sm:grid-cols-3">
+              {product.facts.map((f) => (
+                <div key={f.label.en} className="flex items-baseline justify-between gap-4 border-b border-rule py-3 sm:block sm:border-b-0 sm:pr-3">
+                  <dt className="label">{f.label[locale]}</dt>
+                  <dd className="text-right text-sm leading-snug sm:mt-1.5 sm:text-left">{f.value[locale]}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={product.url} {...ext} className="btn btn-solid">
+                {t.visit}
+                <span className="sr-only">: {product.name}</span> <Arrow dir="up-right" />
+              </a>
+              <span className="label">{t.privateRepo}</span>
+            </div>
+          </div>
+          <div className="min-w-0 lg:col-span-7" data-reveal style={d(1)}>
+            <p className="label mb-4">{t.builtTitle}</p>
+            <ul className="border-t border-ink">
+              {product.built.map((b) => (
+                <li key={b.en} className="flex gap-3 border-b border-rule py-3.5 text-[0.9375rem] leading-snug text-ink-2">
+                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-signal" />
+                  {b[locale]}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="mt-12 border-t border-rule pt-8 lg:mt-14 lg:pt-10">
+          <Pipeline stages={product.flow} locale={locale} caption={t.runsTitle} orient="auto" detail="compact" />
+        </div>
+      </article>
+
+      {/* Featured project: larger, with real code beside it and the full flow below. */}
+      <article aria-labelledby="featured-title" className="mt-20 border-t border-ink pt-8 lg:mt-28 lg:pt-10">
+        <p className="label flex flex-wrap gap-x-3" data-reveal>
+          <span className="text-signal">02 — {t.featured}</span>
           <span>{featured.kind[locale]}</span>
         </p>
         <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-x-8">
@@ -247,7 +297,7 @@ function Work({ locale }: { locale: Locale }) {
         <ProjectExplorer
           projects={rest}
           locale={locale}
-          offset={2}
+          offset={3}
           labels={{ caseStudy: t.caseStudy, source: t.source, flow: t.flow, hint: t.moreHint }}
         />
       </div>
@@ -283,9 +333,11 @@ function About({ locale }: { locale: Locale }) {
     <section id="about" aria-labelledby="about-title" className="shell rule-top py-16 sm:py-20 lg:py-28">
       <SectionHead id="about-title" index="03" label={t.label} title={t.title} />
       <div className="mt-8 grid gap-y-12 lg:mt-10 lg:grid-cols-12 lg:gap-x-8">
-        <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink-2 lg:col-span-7 lg:col-start-4" data-reveal>
-          {t.body}
-        </p>
+        <div className="max-w-[62ch] space-y-5 text-[1.0625rem] leading-relaxed text-ink-2 lg:col-span-7 lg:col-start-4" data-reveal>
+          {t.body.split('\n\n').map((para) => (
+            <p key={para.slice(0, 24)}>{para}</p>
+          ))}
+        </div>
         <div className="lg:col-span-9 lg:col-start-4" data-reveal>
           <p className="label mb-3">{t.toolkitTitle}</p>
           <dl className="border-t border-ink">
