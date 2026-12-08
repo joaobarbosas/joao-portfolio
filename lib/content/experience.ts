@@ -44,11 +44,11 @@ export const experience: Experience[] = [
     role: { en: 'Full Stack Developer · Contract', pt: 'Desenvolvedor Full Stack · Contrato' },
     domain: { en: 'B2B healthcare technology', pt: 'Tecnologia B2B para saúde' },
     summary: {
-      en: 'Enterprise B2B healthcare applications for Bionexo, working across backend and frontend: services in Java/Spring Boot and C#/.NET, interfaces in React, business logic on Oracle Database, and REST APIs and integrations between internal and external systems.',
-      pt: 'Aplicações empresariais B2B de saúde para a Bionexo, com atuação no backend e no frontend: serviços em Java/Spring Boot e C#/.NET, interfaces em React, regras de negócio no Oracle Database, e APIs REST e integrações entre sistemas internos e externos.',
+      en: 'Supplier onboarding for Bionexo’s B2B healthcare marketplace, built end to end: Next.js/React/TypeScript screens on top of Java/Spring Boot services, alongside a legacy C#/.NET system. Shipped an invite-based registration flow, where a supplier opens a secure link, creates a password and lands straight in the product; supplier management screens with bulk actions, filters and live counters; and multi-step onboarding integrated with an external identity provider. Trunk-based Git flow, code review, CI/CD and formal change approval before production.',
+      pt: 'Onboarding de fornecedores do marketplace B2B de saúde da Bionexo, de ponta a ponta: telas em Next.js/React/TypeScript sobre serviços Java/Spring Boot, ao lado de um sistema legado em C#/.NET. Entreguei um fluxo de cadastro por convite, em que o fornecedor abre um link seguro, cria a senha e já entra no produto; telas de gestão de fornecedores com ações em massa, filtros e contadores ligados à API; e um onboarding em etapas integrado a um provedor de identidade externo. Fluxo Git trunk-based, code review, CI/CD e aprovação formal de mudança antes da produção.',
     },
     focus: ['enterprise', 'backend', 'frontend', 'apis', 'integrations'],
-    stack: ['Java', 'Spring Boot', 'C#', '.NET', 'React', 'Oracle Database', 'REST APIs'],
+    stack: ['Java', 'Spring Boot', 'C#', '.NET', 'Next.js', 'React', 'TypeScript', 'Oracle Database', 'REST APIs'],
   },
   {
     id: 'facility',
@@ -58,8 +58,8 @@ export const experience: Experience[] = [
     role: { en: 'Software Developer', pt: 'Desenvolvedor de Software' },
     domain: { en: 'Financial services', pt: 'Serviços financeiros' },
     summary: {
-      en: 'Financial systems and internal applications, banking integrations, and browser automation for operational processes.',
-      pt: 'Sistemas financeiros e aplicações internas, integrações bancárias e automação de navegador para processos operacionais.',
+      en: 'Internal systems and process automation for credit operations in C#/.NET and Java, banking integrations, and browser automation with Playwright and Selenium that took manual steps off the operations team.',
+      pt: 'Sistemas internos e automação de processos para operações de crédito em C#/.NET e Java, integrações bancárias e automação de navegador com Playwright e Selenium que tirou etapas manuais do time de operações.',
     },
     focus: ['financial', 'backend', 'integrations', 'automation'],
     stack: ['C#', '.NET', 'Java', 'SQL', 'Selenium', 'Playwright'],
