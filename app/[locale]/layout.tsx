@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from 'next/font/google';
+import localFont from 'next/font/local';
 import '../globals.css';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
@@ -10,15 +10,8 @@ import { ui } from '@/lib/content/ui';
 import { site, siteUrl } from '@/lib/site';
 import { alternates } from '@/lib/seo';
 
-const serif = Newsreader({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  variable: '--font-newsreader',
-  display: 'swap',
-});
-const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex-sans', display: 'swap' });
-const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', display: 'swap' });
+const sans = localFont({ src: '../fonts/schibsted-grotesk.woff2', weight: '400 900', variable: '--font-schibsted', display: 'swap' });
+const mono = localFont({ src: '../fonts/ibm-plex-mono.woff2', weight: '400', variable: '--font-plex-mono', display: 'swap' });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -26,8 +19,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f3f0e9' },
-    { media: '(prefers-color-scheme: dark)', color: '#12110f' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f9f8' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c1513' },
   ],
 };
 
@@ -63,7 +56,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = ui[locale];
 
   return (
-    <html lang={htmlLang[locale]} data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang={htmlLang[locale]} data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Enables reveal-on-scroll only when JS runs, so content is never hidden without it. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

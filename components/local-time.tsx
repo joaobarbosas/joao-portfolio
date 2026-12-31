@@ -24,7 +24,7 @@ export function LocalTime({ locale }: { locale: Locale }) {
     : '--:--';
 
   return (
-    <time dateTime={now?.toISOString()} className="tabular-nums" suppressHydrationWarning>
+    <time dateTime={now?.toISOString()} suppressHydrationWarning>
       {text}
     </time>
   );

@@ -1,10 +1,10 @@
-# João Pedro Sanches — Portfolio
+# João Pedro Sanches, portfolio
 
 Bilingual (English / Brazilian Portuguese) portfolio built with **Next.js 16, React 19, TypeScript and Tailwind CSS v4**. No CMS, database or environment secrets.
 
-## Concept
+## Design
 
-An *engineering spec sheet*: editorial serif typography (Newsreader) for the voice, IBM Plex Sans/Mono for the technical layer, margin annotations (`§ 01`) and a single signal colour — a reviewer's red pen. Instead of stock images, each project is shown through an **architecture flow diagram derived from its real code** (`components/pipeline.tsx`).
+Cool white, green-black ink and one sea green. A single typeface, Schibsted Grotesk, carries the text; IBM Plex Mono appears only in code. The homepage opens with a drawing of 16 bank forms filling in, after the bots João wrote at Facility Consignado (`components/bank-portals.tsx`). Projects are shown through diagrams of their real code (`components/pipeline.tsx`).
 
 ## Run locally
 

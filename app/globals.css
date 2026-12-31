@@ -1,33 +1,32 @@
 @import 'tailwindcss';
 
 /* ───────────────────────── Tokens ─────────────────────────
-   Warm paper, near-black ink, one signal colour (vermilion —
-   the colour of a reviewer's pen). Everything else is greys
-   tuned for WCAG AA on both themes. */
+   Cool white, green-black ink and one sea green for actions and
+   progress. Text colours meet WCAG AA on both themes. */
 :root {
-  --paper: #f3f0e9;
-  --paper-2: #ebe7dd;
-  --ink: #191714;
-  --ink-2: #47433c;
-  --ink-3: #69645b;
-  --rule: #d5cfc3;
-  --rule-strong: #b3ac9f;
-  --signal: #c2361c;
-  --on-ink: #f3f0e9;
+  --paper: #f7f9f8;
+  --paper-2: #e6eeea;
+  --ink: #0e1f1b;
+  --ink-2: #394a45;
+  --ink-3: #56665f;
+  --rule: #d0dbd6;
+  --rule-strong: #96a8a1;
+  --signal: #00704f;
+  --on-ink: #f7f9f8;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #12110f;
-    --paper-2: #1b1a17;
-    --ink: #ece7dc;
-    --ink-2: #bdb6a9;
-    --ink-3: #958e82;
-    --rule: #2f2c27;
-    --rule-strong: #4a463e;
-    --signal: #ff6a45;
-    --on-ink: #12110f;
+    --paper: #0c1513;
+    --paper-2: #13211d;
+    --ink: #e6efeb;
+    --ink-2: #b3c2bc;
+    --ink-3: #8d9e97;
+    --rule: #233430;
+    --rule-strong: #48605a;
+    --signal: #4fd3a5;
+    --on-ink: #0c1513;
     color-scheme: dark;
   }
 }
@@ -43,8 +42,7 @@
   --color-signal: var(--signal);
   --color-on-ink: var(--on-ink);
 
-  --font-serif: var(--font-newsreader), 'Iowan Old Style', Georgia, serif;
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --text-display: clamp(3.25rem, 1.2rem + 8.4vw, 10rem);
@@ -112,13 +110,10 @@
   padding-inline: clamp(1rem, 4vw, 3rem);
 }
 
-/* Small mono annotation — the "margin note" voice of the site. */
+/* Small supporting text: dates, categories, captions. */
 @utility label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.4;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -167,8 +162,9 @@ button:hover > .nudge {
   min-height: 3rem;
   padding: 0.75rem 1.25rem;
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   border: 1px solid var(--ink);
+  border-radius: 6px;
   transition:
     background-color 0.2s,
     color 0.2s,
@@ -503,4 +499,59 @@ html:not(.js) .pipeline li::before {
   min-height: 3.25rem;
   padding-inline: 1.5rem;
   font-size: 1rem;
+}
+
+/* ───────────────────────── Bank portals (hero) ─────────────────────────
+   One small form per bot. The fields fill in once, portal by portal. */
+.portals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.2vw, 0.875rem);
+}
+.portal {
+  display: grid;
+  gap: 9%;
+  aspect-ratio: 5 / 4;
+  align-content: center;
+  padding: 0 14%;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.portal i {
+  display: block;
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rule);
+  overflow: hidden;
+}
+.portal i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ink-3);
+}
+.portal i:nth-child(2) {
+  width: 72%;
+}
+.portal i:last-child {
+  width: 44%;
+  height: 9px;
+}
+.portal i:last-child::after {
+  background: var(--signal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal i::after {
+    transform-origin: left;
+    animation: fill-in 0.45s var(--ease-out-soft) both;
+    animation-delay: calc(500ms + var(--n) * 130ms + var(--f) * 170ms);
+  }
+  @keyframes fill-in {
+    from {
+      transform: scaleX(0);
+    }
+  }
 }

@@ -118,7 +118,7 @@ export function SiteHeader({ locale, labels, name }: { locale: Locale; labels: L
   const navLinks = sections.map((id) => ({ id, href: `/${locale}#${id}`, text: labels.nav[id] }));
 
   const languageSwitch = (
-    <div role="group" aria-label={labels.language} className="flex items-center font-mono text-xs">
+    <div role="group" aria-label={labels.language} className="flex items-center text-sm">
       {(['pt', 'en'] as const).map((l, i) => (
         <Fragment key={l}>
           {i > 0 && (
@@ -132,7 +132,7 @@ export function SiteHeader({ locale, labels, name }: { locale: Locale; labels: L
             lang={htmlLang[l]}
             aria-current={l === locale ? 'true' : undefined}
             onClick={(e) => onLanguage(e, l)}
-            className={`inline-flex min-h-11 items-center gap-1.5 px-1.5 tracking-[0.06em] transition-colors ${
+            className={`inline-flex min-h-11 items-center gap-1.5 px-1.5 transition-colors ${
               l === locale ? 'text-ink' : 'text-ink-3 hover:text-ink'
             }`}
           >
@@ -153,8 +153,7 @@ export function SiteHeader({ locale, labels, name }: { locale: Locale; labels: L
         }`}
       >
         <div className="shell flex h-16 items-center justify-between gap-3">
-          <Link href={`/${locale}`} aria-label={name} className="group flex min-h-11 shrink-0 items-center gap-2 text-[0.9375rem] font-medium tracking-[-0.01em] whitespace-nowrap">
-            <span aria-hidden="true" className="size-2 bg-ink transition-colors group-hover:bg-signal" />
+          <Link href={`/${locale}`} aria-label={name} className="group flex min-h-11 shrink-0 items-center gap-2 text-[0.9375rem] font-semibold tracking-[-0.02em] whitespace-nowrap">
             <span>
               João <span className="max-[439px]:hidden">Pedro </span>Sanches
             </span>
@@ -214,16 +213,15 @@ export function SiteHeader({ locale, labels, name }: { locale: Locale; labels: L
       >
         <nav aria-label={labels.menu.label} className="shell pt-6 pb-10">
           <ol className="border-t border-rule">
-            {navLinks.map((l, i) => (
+            {navLinks.map((l) => (
               <li key={l.id} className="border-b border-rule">
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
                   aria-current={current === l.id ? 'location' : undefined}
-                  className="flex min-h-16 items-baseline gap-4 py-4 font-serif text-4xl tracking-[-0.02em]"
+                  className="flex min-h-16 items-baseline gap-4 py-4 text-3xl font-semibold tracking-[-0.03em]"
                 >
-                  <span className="label w-6 text-signal">0{i + 1}</span>
-                  {l.text}
+                                    {l.text}
                 </Link>
               </li>
             ))}

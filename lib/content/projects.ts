@@ -677,6 +677,15 @@ const scheduleDraw = () => {
 /** Smaller public repositories, listed without a full case study. */
 export const moreRepos: { name: string; repo: string; stack: string[]; summary: Localized<string> }[] = [
   {
+    name: 'Python Code Review Lab',
+    repo: 'https://github.com/joaobarbosas/python-code-review-lab',
+    stack: ['Python', 'pytest'],
+    summary: {
+      en: 'Small command-line tool that finds syntax errors in Python files without running them.',
+      pt: 'Ferramenta pequena de linha de comando que encontra erros de sintaxe em arquivos Python sem executá-los.',
+    },
+  },
+  {
     name: 'Astro 7 front-end challenge',
     repo: 'https://github.com/joaobarbosas/astro7-nextjs-desafio',
     stack: ['Next.js', 'TypeScript', 'Zod'],

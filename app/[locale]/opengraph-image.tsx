@@ -4,7 +4,7 @@ import { ui } from '@/lib/content/ui';
 
 export const size = ogSize;
 export const contentType = 'image/png';
-export const alt = 'João Pedro Sanches — Software Engineer, Backend & Full Stack';
+export const alt = 'João Pedro Sanches, full stack developer';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -14,5 +14,5 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   const { locale: raw } = await params;
   const locale = isLocale(raw) ? raw : defaultLocale;
   const t = ui[locale];
-  return ogCard({ kicker: t.hero.specialty, title: 'João Pedro Sanches', subtitle: t.hero.intro });
+  return ogCard({ kicker: t.hero.location, title: 'João Pedro Sanches', subtitle: t.hero.specialty });
 }

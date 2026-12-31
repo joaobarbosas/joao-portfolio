@@ -1,32 +1,14 @@
 import type { Locale, Localized } from '../i18n';
 
-export const focusAreas = {
-  enterprise: { en: 'Enterprise systems', pt: 'Sistemas empresariais' },
-  backend: { en: 'Backend', pt: 'Backend' },
-  frontend: { en: 'Frontend', pt: 'Frontend' },
-  apis: { en: 'REST APIs', pt: 'APIs REST' },
-  integrations: { en: 'System integrations', pt: 'Integração de sistemas' },
-  financial: { en: 'Financial systems', pt: 'Sistemas financeiros' },
-  payments: { en: 'Payments', pt: 'Pagamentos' },
-  automation: { en: 'Automation', pt: 'Automação' },
-  qa: { en: 'QA & testing', pt: 'QA e testes' },
-} satisfies Record<string, Localized<string>>;
-
-export type FocusArea = keyof typeof focusAreas;
-
 export type Experience = {
   id: string;
   company: string;
-  /** The company the work is delivered for, when different from the employer. */
-  client?: string;
   /** 'YYYY-MM' */
   start: string;
   /** 'YYYY-MM'; null = current position */
   end: string | null;
   role: Localized<string>;
-  domain: Localized<string>;
   summary: Localized<string>;
-  focus: FocusArea[];
   stack: string[];
 };
 
@@ -38,16 +20,13 @@ export const experience: Experience[] = [
   {
     id: 'astro7',
     company: 'Astro 7',
-    client: 'Bionexo',
     start: '2026-09',
     end: null,
-    role: { en: 'Full Stack Developer · Contract', pt: 'Desenvolvedor Full Stack · Contrato' },
-    domain: { en: 'B2B healthcare technology', pt: 'Tecnologia B2B para saúde' },
+    role: { en: 'Full Stack Developer, contract', pt: 'Desenvolvedor Full Stack, PJ' },
     summary: {
-      en: 'Supplier onboarding for Bionexo’s B2B healthcare marketplace, built end to end: Next.js/React/TypeScript screens on top of Java/Spring Boot services, alongside a legacy C#/.NET system. Shipped an invite-based registration flow, where a supplier opens a secure link, creates a password and lands straight in the product; supplier management screens with bulk actions, filters and live counters; and multi-step onboarding integrated with an external identity provider. Trunk-based Git flow, code review, CI/CD and formal change approval before production.',
-      pt: 'Onboarding de fornecedores do marketplace B2B de saúde da Bionexo, de ponta a ponta: telas em Next.js/React/TypeScript sobre serviços Java/Spring Boot, ao lado de um sistema legado em C#/.NET. Entreguei um fluxo de cadastro por convite, em que o fornecedor abre um link seguro, cria a senha e já entra no produto; telas de gestão de fornecedores com ações em massa, filtros e contadores ligados à API; e um onboarding em etapas integrado a um provedor de identidade externo. Fluxo Git trunk-based, code review, CI/CD e aprovação formal de mudança antes da produção.',
+      en: 'I work on supplier onboarding for a B2B healthcare marketplace that operates across Latin America. Most of my time goes into the invitation flow and the screens around it: a buyer invites a supplier, who gets a unique link to finish signing up.\n\nOne story I took on both sides, API and interface: recognizing a person who is invited but already has an account. I also built the supplier screens with bulk actions, filters and live counters.',
+      pt: 'Trabalho no onboarding de fornecedores de um marketplace B2B de saúde que opera na América Latina. A maior parte do meu tempo vai para o fluxo de convite e as telas em volta dele: o comprador convida um fornecedor, que recebe um link único para concluir o cadastro.\n\nAssumi uma das histórias dos dois lados, API e interface: reconhecer quem é convidado mas já tem conta. Também fiz as telas de fornecedores, com ações em massa, filtros e contadores.',
     },
-    focus: ['enterprise', 'backend', 'frontend', 'apis', 'integrations'],
     stack: ['Java', 'Spring Boot', 'C#', '.NET', 'Next.js', 'React', 'TypeScript', 'Oracle Database', 'REST APIs'],
   },
   {
@@ -56,26 +35,22 @@ export const experience: Experience[] = [
     start: '2025-12',
     end: '2026-08',
     role: { en: 'Software Developer', pt: 'Desenvolvedor de Software' },
-    domain: { en: 'Financial services', pt: 'Serviços financeiros' },
     summary: {
-      en: 'Internal systems and process automation for credit operations in C#/.NET and Java, banking integrations, and browser automation with Playwright and Selenium that took manual steps off the operations team.',
-      pt: 'Sistemas internos e automação de processos para operações de crédito em C#/.NET e Java, integrações bancárias e automação de navegador com Playwright e Selenium que tirou etapas manuais do time de operações.',
+      en: 'Payroll loans. Each partner bank had its own system, and the work in them was done by hand. I wrote a bot for each bank, more than 15 in total, with Selenium and Playwright. They checked credit margin and submitted loan applications, and some also downloaded reports. A run took about 2 minutes on average.\n\nI also maintained internal systems in C# and Java, with some Python.',
+      pt: 'Crédito consignado. Cada banco parceiro tinha o seu sistema, e o trabalho neles era feito à mão. Escrevi um robô para cada banco, mais de 15 no total, com Selenium e Playwright. Eles consultavam margem e digitavam propostas, e alguns também baixavam relatórios. Uma execução levava em média 2 minutos.\n\nTambém mantive sistemas internos em C# e Java, com um pouco de Python.',
     },
-    focus: ['financial', 'backend', 'integrations', 'automation'],
-    stack: ['C#', '.NET', 'Java', 'SQL', 'Selenium', 'Playwright'],
+    stack: ['C#', '.NET', 'Java', 'Python', 'MySQL', 'Selenium', 'Playwright'],
   },
   {
     id: 'xdigital',
     company: 'X.Digital Brasil',
     start: '2025-06',
     end: '2025-12',
-    role: { en: 'Software Developer · previously QA', pt: 'Desenvolvedor de Software · antes QA' },
-    domain: { en: 'Payments', pt: 'Pagamentos' },
+    role: { en: 'QA, then Software Developer', pt: 'QA, depois Desenvolvedor' },
     summary: {
-      en: 'Full stack features in Node.js, React and TypeScript, including Efí Bank and Pix payment integrations with webhooks. Started on the QA team before moving into development.',
-      pt: 'Funcionalidades full stack com Node.js, React e TypeScript, incluindo integrações de pagamento com Efí Bank e Pix via webhooks. Comecei no time de QA antes de passar para o desenvolvimento.',
+      en: 'I joined in QA and support, and moved to the development team after about four months. As a developer I worked on Pix payments and webhooks (Efí Bank) in Node.js, React and TypeScript.',
+      pt: 'Entrei em QA e suporte e passei para o time de desenvolvimento depois de uns quatro meses. Como desenvolvedor, trabalhei com pagamentos Pix e webhooks (Efí Bank) em Node.js, React e TypeScript.',
     },
-    focus: ['backend', 'frontend', 'payments', 'integrations', 'qa'],
     stack: ['Node.js', 'React', 'TypeScript', 'Pix', 'Webhooks'],
   },
 ];

@@ -8,14 +8,14 @@ import type { Stage } from './projects';
 export const product = {
   name: 'Your Home',
   url: 'https://yourhomedigital.com.br',
-  kind: { en: 'Rental platform · Florianópolis', pt: 'Plataforma de aluguel · Florianópolis' },
+  kind: { en: 'Rental platform', pt: 'Plataforma de aluguel' },
   tagline: {
-    en: 'A rental intermediation platform for the Florianópolis market that I designed, built, deployed and run with a business partner. It is live and has already closed real rental deals.',
-    pt: 'Plataforma de intermediação de aluguel para o mercado de Florianópolis que projetei, construí, publiquei e mantenho com um sócio. Está no ar e já fechou aluguéis de verdade.',
+    en: 'A rental site for Florianópolis. I write the software and my partner handles sales. We have already closed rentals through it.',
+    pt: 'Um site de aluguel para Florianópolis. Eu escrevo o software e meu sócio cuida das vendas. Já fechamos aluguéis por ele.',
   },
   facts: [
-    { label: { en: 'Status', pt: 'Status' }, value: { en: 'Live in production', pt: 'No ar, em produção' } },
-    { label: { en: 'Outcome', pt: 'Resultado' }, value: { en: 'Real rental deals closed', pt: 'Aluguéis reais fechados' } },
+    { label: { en: 'Status', pt: 'Status' }, value: { en: 'Live', pt: 'No ar' } },
+    { label: { en: 'Outcome', pt: 'Resultado' }, value: { en: 'Rentals closed', pt: 'Aluguéis fechados' } },
     { label: { en: 'Stack', pt: 'Stack' }, value: { en: 'ASP.NET Core · React 19 · PostgreSQL', pt: 'ASP.NET Core · React 19 · PostgreSQL' } },
   ],
   built: [
@@ -28,8 +28,8 @@ export const product = {
       pt: 'CRM interno em que o negócio roda, do primeiro lead ao aluguel fechado.',
     },
     {
-      en: 'Rent calculator using real market data (FipeZap), so owners price correctly.',
-      pt: 'Calculadora de aluguel com dados reais de mercado (FipeZap), para o proprietário acertar o preço.',
+      en: 'Rent calculator based on FipeZap market data.',
+      pt: 'Calculadora de aluguel com dados de mercado da FipeZap.',
     },
     {
       en: 'Searchable neighborhood selector and multi-photo uploads with automatic watermarking.',
@@ -66,7 +66,7 @@ export const product = {
     {
       label: { en: 'Monitoring', pt: 'Monitoramento' },
       tech: 'UptimeRobot',
-      note: { en: 'Health-check endpoint', pt: 'Endpoint de health check' },
+      note: { en: 'Calls the health-check endpoint', pt: 'Chama o endpoint de health check' },
       kind: 'output',
     },
   ] satisfies Stage[],

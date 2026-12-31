@@ -35,11 +35,8 @@ export function Pipeline({
         {stages.map((s, i) => (
           <li key={i} data-kind={s.kind} style={{ '--i': i } as CSSProperties}>
             <div className="stage">
-              <p className="stage-head label flex gap-2">
-                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span className="text-ink">{s.label[locale]}</span>
-              </p>
-              <p className="font-mono text-[0.8125rem] leading-snug break-words text-ink">{s.tech}</p>
+              <p className="stage-head label">{s.label[locale]}</p>
+              <p className="text-[0.9375rem] leading-snug font-semibold break-words text-ink">{s.tech}</p>
               {s.note && <p className="text-sm leading-snug text-ink-2">{s.note[locale]}</p>}
               {detail === 'full' && s.ref && (
                 <p className="font-mono text-[0.6875rem] leading-snug break-all text-ink-3">{s.ref}</p>

@@ -15,7 +15,7 @@ export function NotFoundContent() {
       <p className="label">
         <span className="text-signal">404</span>
       </p>
-      <h1 className="mt-6 max-w-[16ch] font-serif text-title font-normal tracking-[-0.02em]">{t.title}</h1>
+      <h1 className="mt-6 max-w-[16ch] text-title font-semibold tracking-[-0.02em]">{t.title}</h1>
       <p className="mt-5 max-w-[50ch] text-ink-2">{t.body}</p>
       <Link href={`/${locale}`} className="btn btn-line mt-10 self-start">
         <Arrow dir="left" /> {t.home}
