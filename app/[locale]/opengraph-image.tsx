@@ -10,5 +10,5 @@ export function generateStaticParams() {
 }
 
 export default function Image() {
-  return ogCard({ kicker: 'Florianópolis, Brasil', title: 'João Pedro Sanches', subtitle: 'Java, Spring Boot, React, Next.js' });
+  return ogCard({ title: 'João Pedro Sanches', subtitle: 'Full Stack Developer, focused on Java and Spring Boot' });
 }

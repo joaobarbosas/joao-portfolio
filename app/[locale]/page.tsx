@@ -2,19 +2,25 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AutomationDemo } from '@/components/automation-demo';
+import { BridgeDrawing } from '@/components/bridge-svg';
+import { Icon } from '@/components/icon';
+import { OwnershipFix, RateCases } from '@/components/project-evidence';
+import { Scene } from '@/components/scene';
 import { LanguageLink } from '@/components/site-header';
-import { Sky } from '@/components/sky';
-import { home } from '@/lib/content/home';
+import { home, type Project } from '@/lib/content/home';
 import { ui } from '@/lib/content/ui';
-import { isLocale } from '@/lib/i18n';
+import { isLocale, type Locale } from '@/lib/i18n';
 import { getResume } from '@/lib/resume';
 import { site, siteUrl } from '@/lib/site';
+
+const evidence = { bankradar: RateCases, thoughts: OwnershipFix };
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = home[locale];
   const cv = getResume(locale);
+  const [featured, ...others] = t.projects.items;
 
   const personLd = {
     '@context': 'https://schema.org',
@@ -23,7 +29,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     jobTitle: 'Full Stack Developer',
     description: ui[locale].meta.description,
     url: `${siteUrl()}/${locale}`,
-    image: site.photo,
+    image: `${siteUrl()}${site.photo}`,
     email: `mailto:${site.email}`,
     sameAs: [site.github, site.linkedin],
     knowsAbout: ['Java', 'Spring Boot', 'C#', '.NET', 'Node.js', 'TypeScript', 'React', 'Next.js', 'SQL'],
@@ -33,90 +39,145 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      <Sky locale={locale}>
-        <LanguageLink locale={locale} />
-      </Sky>
-      <div className="page">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
 
-        <div className="intro">
-          <Image src={site.photo} alt={site.name} width={132} height={132} unoptimized preload />
+      <div className="hero">
+        <div className="wrap hero-bar">
+          <nav aria-label={t.navLabel}>
+            <a href="#experience">{t.nav.experience}</a>
+            <a href="#projects">{t.nav.projects}</a>
+            <a href="#contact">{t.nav.contact}</a>
+          </nav>
+          <LanguageLink locale={locale} />
+        </div>
+        <div className="wrap hero-main">
+          <Image
+            className="portrait"
+            src={site.photo}
+            alt={site.name}
+            width={440}
+            height={440}
+            sizes="(max-width: 48rem) 88px, 216px"
+            preload
+          />
           <div>
             <h1>{site.name}</h1>
             <p className="role">{t.role}</p>
-            <p className="when">{t.place}</p>
+            <p className="place">{t.place}</p>
           </div>
+          <ul className="actions" role="list">
+            {cv && (
+              <li>
+                <a className="button" href={cv}>
+                  {t.resume} <Icon name="download" />
+                </a>
+              </li>
+            )}
+            <li>
+              <a href={site.linkedin}>
+                LinkedIn <Icon name="external" />
+              </a>
+            </li>
+            <li>
+              <a href={site.github}>
+                GitHub <Icon name="external" />
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${site.email}`}>
+                {t.contact.email} <Icon name="mail" />
+              </a>
+            </li>
+          </ul>
         </div>
-        <p className="actions">
-          {cv && <a href={cv}>{t.resume}</a>}
-          <a href={site.linkedin}>LinkedIn</a>
-          <a href={site.github}>GitHub</a>
-          <a href={`mailto:${site.email}`}>{t.contact.email}</a>
-        </p>
-        {t.summary.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
+        <Scene locale={locale} />
+      </div>
+
+      <div className="wrap">
+        <div className="summary" id="content" tabIndex={-1}>
+          {t.summary.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
 
         <section id="experience">
           <h2>{t.experience.title}</h2>
           {t.experience.jobs.map((j) => (
-            <div key={j.when}>
-              <h3>
-                {j.role}, {j.company}
-              </h3>
+            <article key={j.when} className="job">
               <p className="when">{j.when}</p>
-              <p>{j.about}</p>
-              <ul>
-                {j.bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-              <p className="stack">
-                {t.experience.stack}: {j.stack}
-              </p>
+              <div className="body-text">
+                <h3>{j.company}</h3>
+                <p className="job-role">{j.role}</p>
+                <p>{j.about}</p>
+                <ul role="list">
+                  {j.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </div>
+              <Stack label={t.experience.stack} items={j.stack} />
               {j.demo && <AutomationDemo locale={locale} />}
-            </div>
+            </article>
           ))}
         </section>
 
         <section id="projects">
           <h2>{t.projects.title}</h2>
-          {t.projects.items.map((p) => (
-            <div key={p.name}>
-              <h3>{p.name}</h3>
-              {p.year && <p className="when">{p.year}</p>}
-              <p>{p.text}</p>
-              {p.bullets && (
-                <ul>
-                  {p.bullets.map((b) => (
+          <article className="featured">
+            <div className="featured-text">
+              <div className="body-text">
+                <h3>{featured.name}</h3>
+                <p>{featured.text}</p>
+                <Stack label={t.experience.stack} items={featured.stack} />
+                <ProjectLinks project={featured} locale={locale} />
+              </div>
+              <div className="body-text">
+                <ul role="list">
+                  {featured.bullets?.map((b) => (
                     <li key={b}>{b}</li>
                   ))}
                 </ul>
-              )}
-              <p className="stack">
-                {t.experience.stack}: {p.stack}
-              </p>
-              <p className="actions">
-                {p.links.map((l) =>
-                  l.href.startsWith('/') ? (
-                    <Link key={l.href} href={`/${locale}${l.href}`} aria-label={`${l.label}: ${p.name}`}>
-                      {l.label}
-                    </Link>
-                  ) : (
-                    <a key={l.href} href={l.href} aria-label={`${l.label}: ${p.name}`}>
-                      {l.label}
-                    </a>
-                  ),
-                )}
-              </p>
+              </div>
             </div>
-          ))}
+            <div className="shots">
+              <Image
+                src="/img/your-home-inicio.webp"
+                alt={t.projects.shots[0]}
+                width={1389}
+                height={776}
+                sizes="(max-width: 60rem) 92vw, 690px"
+              />
+              <Image
+                src="/img/your-home-busca.webp"
+                alt={t.projects.shots[1]}
+                width={1198}
+                height={748}
+                sizes="(max-width: 60rem) 92vw, 640px"
+              />
+            </div>
+          </article>
+          <div className="pair">
+            {others.map((p) => {
+              const Evidence = p.evidence && evidence[p.evidence];
+              return (
+                <article key={p.name}>
+                  <h3>
+                    {p.name} <span>{p.year}</span>
+                  </h3>
+                  {Evidence && <Evidence locale={locale} />}
+                  <p>{p.text}</p>
+                  <Stack label={t.experience.stack} items={p.stack} />
+                  <ProjectLinks project={p} locale={locale} />
+                </article>
+              );
+            })}
+          </div>
         </section>
 
         {[t.skills, t.education].map((block) => (
-          <section key={block.title}>
+          <section key={block.title} className="facts">
             <h2>{block.title}</h2>
-            <dl className="rows">
+            <dl>
               {block.rows.map(([k, v]) => (
                 <div key={k}>
                   <dt>{k}</dt>
@@ -127,24 +188,45 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </section>
         ))}
 
-        <section id="contact">
+        <section id="contact" className="facts">
           <h2>{t.contact.title}</h2>
-          <dl className="rows">
-            <div>
-              <dt>{t.contact.email}</dt>
-              <dd>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              </dd>
-            </div>
-            <div>
-              <dt>LinkedIn</dt>
-              <dd>
-                <a href={site.linkedin}>{site.linkedin.replace(/https:\/\/(www\.)?|\/$/g, '')}</a>
-              </dd>
-            </div>
-          </dl>
+          <div className="contact">
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.linkedin}>{site.linkedin.replace(/https:\/\/(www\.)?|\/$/g, '')}</a>
+            <a href={site.github}>{site.github.replace('https://', '')}</a>
+          </div>
         </section>
       </div>
+      <footer className="closing">
+        <BridgeDrawing className="iron" />
+      </footer>
     </>
+  );
+}
+
+function Stack({ label, items }: { label: string; items: string }) {
+  return (
+    <p className="stack">
+      <span>{label}</span>
+      {items}
+    </p>
+  );
+}
+
+function ProjectLinks({ project, locale }: { project: Project; locale: Locale }) {
+  return (
+    <p className="links">
+      {project.links.map((l) =>
+        l.href.startsWith('/') ? (
+          <Link key={l.href} href={`/${locale}${l.href}`} aria-label={`${l.label}: ${project.name}`}>
+            {l.label} <Icon name="right" />
+          </Link>
+        ) : (
+          <a key={l.href} href={l.href} aria-label={`${l.label}: ${project.name}`}>
+            {l.label} <Icon name="external" />
+          </a>
+        ),
+      )}
+    </p>
   );
 }

@@ -18,7 +18,7 @@ export function LanguageLink({ locale }: { locale: Locale }) {
 export function SiteHeader({ locale, name }: { locale: Locale; name: string }) {
   if (usePathname() === `/${locale}`) return null;
   return (
-    <header className="page site-header">
+    <header className="wrap site-header">
       <Link href={`/${locale}`}>{name}</Link>
       <LanguageLink locale={locale} />
     </header>

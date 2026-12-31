@@ -1,0 +1,534 @@
+/* The bridge scene: one day every 140 s, opening at dusk. Only opacity and transform move. */
+:root {
+  --bridge-width: max(100vw, 47rem);
+}
+.scene {
+  --water: 6.5rem;
+  --day-length: 140s;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #26304f;
+}
+.sky,
+.water {
+  position: absolute;
+  inset: 0 0 var(--water);
+  overflow: hidden;
+  container-type: size;
+}
+.water {
+  inset: calc(100% - var(--water)) 0 0;
+}
+.light {
+  position: absolute;
+  inset: 0;
+}
+.sky .night {
+  background: linear-gradient(#0a1428, #12233f 52%, #1d3654 84%, #2d4c69);
+}
+.sky .twilight {
+  background: linear-gradient(#18233f, #2c3659 50%, #524f6f 78%, #8a7280);
+}
+.sky .dawn {
+  background: linear-gradient(
+    #2a3a5c,
+    #465274 42%,
+    #75698a calc(100% - var(--bridge-width) * 0.165),
+    #cf9d8b calc(100% - var(--bridge-width) * 0.055),
+    #f0cba2
+  );
+}
+.sky .day {
+  background: linear-gradient(
+    #1c3f66,
+    #2c5b86 42%,
+    #44729a calc(100% - var(--bridge-width) * 0.165),
+    #93b3c8 calc(100% - var(--bridge-width) * 0.055),
+    #d3dddf
+  );
+}
+.sky .dusk {
+  background: linear-gradient(#222c4c, #40405f 44%, #88566a 66%, #ca775c 84%, #eeb072);
+}
+.water .night {
+  background: linear-gradient(#24425c, #101f36 45%, #0a1426);
+}
+.water .twilight {
+  background: linear-gradient(#75657a, #37385a 45%, #1c2442);
+}
+.water .dawn {
+  background: linear-gradient(#d2a48d, #7a7086 45%, #46526f);
+}
+.water .day {
+  background: linear-gradient(#a3bccb, #476f91 40%, #21476b);
+}
+.water .dusk {
+  background: linear-gradient(#d38c66, #7b5463 42%, #342f4d);
+}
+.dawn {
+  animation: dawn var(--day-length) linear infinite;
+}
+.day {
+  animation: day var(--day-length) linear infinite;
+}
+.dusk {
+  animation: dusk var(--day-length) linear infinite;
+}
+.dawn,
+.day {
+  opacity: 0;
+}
+.twilight {
+  opacity: 0;
+  animation: twilight var(--day-length) linear infinite;
+}
+/* Each light fades out over the next one in the sky, so opposite colours never mix. */
+@keyframes dusk {
+  0%,
+  5% {
+    opacity: 1;
+  }
+  14%,
+  89% {
+    opacity: 0;
+  }
+  99%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes twilight {
+  0%,
+  13% {
+    opacity: 1;
+  }
+  23%,
+  51% {
+    opacity: 0;
+  }
+  60%,
+  69% {
+    opacity: 1;
+  }
+  70%,
+  99.9% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes dawn {
+  0%,
+  59% {
+    opacity: 0;
+  }
+  69%,
+  99.9% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes day {
+  0%,
+  69% {
+    opacity: 0;
+  }
+  79%,
+  86% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+.sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0a142800 25%, #0a14284d 52%, #0a142833 72%, #0a142800 86%);
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  fill: #f4f0e4;
+}
+.clouds {
+  position: absolute;
+  inset: 0 -30%;
+  opacity: 0.15;
+  background:
+    radial-gradient(30% 5% at 20% 70%, #fff, #fff0), radial-gradient(17% 3% at 29% 74%, #fff, #fff0),
+    radial-gradient(12% 2.4% at 41% 67%, #fffc, #fff0), radial-gradient(24% 4.4% at 64% 63%, #fffc, #fff0),
+    radial-gradient(14% 2.6% at 73% 68%, #fff, #fff0), radial-gradient(27% 5% at 87% 76%, #fff, #fff0);
+  animation: drift calc(var(--day-length) * 2) ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-6%, 0, 0);
+  }
+  to {
+    transform: translate3d(9%, 0, 0);
+  }
+}
+/* Sun and moon rise from behind the hills: their layer is cut by the ridge line. */
+.bodies {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image:
+    linear-gradient(#000 0 0),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 821 112'%3E%3Cpath d='M-20 113L-17 91.1L0 90.4L17 90.7L35 91.4L52 91.9L69 91.9L87 91.6L104 91.5L121 92.3L139 94.3L156 97.1L173 100.2L191 102.7L208 104.0L225 104.2L243 103.7L260 103.2L277 103.2L295 103.9L312 104.8L329 105.3L347 105.0L364 103.8L381 102.2L399 100.9L416 100.5L433 101.3L451 103.0L468 104.9L485 106.2L503 106.6L520 106.1L537 105.3L555 104.8L572 104.9L589 105.4L607 105.8L624 105.3L641 103.7L659 101.0L676 97.8L693 95.0L711 93.1L728 92.3L745 92.4L763 92.6L780 92.5L797 91.9L815 91.0L832 90.7L841 113ZM-20 113L-17 103.7L0 103.7L17 104.3L35 105.5L52 107.0L69 108.6L87 109.8L104 110.4L121 110.5L139 110.3L156 110.2L173 110.3L191 110.6L208 110.9L225 110.9L243 110.4L260 109.5L277 108.3L295 107.4L312 107.0L329 107.2L347 107.8L364 108.4L381 108.7L399 108.5L416 108.1L433 107.7L451 107.5L468 107.7L485 108.1L503 108.4L520 108.2L537 107.4L555 106.1L572 104.7L589 103.5L607 102.8L624 102.7L641 102.8L659 102.9L676 102.8L693 102.5L711 102.2L728 102.2L745 102.9L763 104.1L780 105.5L797 107.0L815 107.9L832 108.3L841 113Z'/%3E%3C/svg%3E");
+  mask-position:
+    0 0,
+    50% 100%;
+  mask-size:
+    100% 100%,
+    var(--bridge-width) auto;
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+}
+.body {
+  position: absolute;
+  bottom: -1.1rem;
+  left: -1.1rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+}
+.body::before {
+  content: '';
+  position: absolute;
+  inset: -9rem;
+  border-radius: 50%;
+}
+.sun {
+  background: #ffe3a6;
+  animation: sun var(--day-length) linear infinite;
+}
+.sun::before {
+  background: radial-gradient(#ffd99a99, #ffc98533 32%, #ffc98500 68%);
+}
+.moon {
+  background: #f3f0e6;
+  transform: translate3d(0, 9rem, 0);
+  animation: moon var(--day-length) linear infinite;
+}
+.moon::before {
+  background: radial-gradient(#dfe8f04d, #dfe8f014 34%, #dfe8f000 66%);
+}
+@keyframes sun {
+  0.00% {
+    transform: translate3d(76.9cqw, calc(var(--bridge-width) * -0.0454), 0);
+  }
+  1.50% {
+    transform: translate3d(79.67cqw, calc(var(--bridge-width) * -0.0346), 0);
+  }
+  3.00% {
+    transform: translate3d(82.45cqw, calc(var(--bridge-width) * -0.0233), 0);
+  }
+  4.50% {
+    transform: translate3d(85.23cqw, calc(var(--bridge-width) * -0.0118), 0);
+  }
+  6.00% {
+    transform: translate3d(88cqw, calc(var(--bridge-width) * -0), 0);
+  }
+  6.5%,
+  65.5% {
+    transform: translate3d(0, 9rem, 0);
+  }
+  66.00% {
+    transform: translate3d(14cqw, calc(var(--bridge-width) * -0), 0);
+  }
+  68.83% {
+    transform: translate3d(19.24cqw, calc(var(--bridge-width) * -0.0221), 0);
+  }
+  71.67% {
+    transform: translate3d(24.48cqw, calc(var(--bridge-width) * -0.0431), 0);
+  }
+  74.50% {
+    transform: translate3d(29.73cqw, calc(var(--bridge-width) * -0.0619), 0);
+  }
+  77.33% {
+    transform: translate3d(34.97cqw, calc(var(--bridge-width) * -0.0777), 0);
+  }
+  80.17% {
+    transform: translate3d(40.21cqw, calc(var(--bridge-width) * -0.0897), 0);
+  }
+  83.00% {
+    transform: translate3d(45.45cqw, calc(var(--bridge-width) * -0.0972), 0);
+  }
+  85.83% {
+    transform: translate3d(50.69cqw, calc(var(--bridge-width) * -0.1), 0);
+  }
+  88.67% {
+    transform: translate3d(55.93cqw, calc(var(--bridge-width) * -0.0978), 0);
+  }
+  91.50% {
+    transform: translate3d(61.17cqw, calc(var(--bridge-width) * -0.0908), 0);
+  }
+  94.33% {
+    transform: translate3d(66.42cqw, calc(var(--bridge-width) * -0.0793), 0);
+  }
+  97.17% {
+    transform: translate3d(71.66cqw, calc(var(--bridge-width) * -0.0639), 0);
+  }
+  100.00% {
+    transform: translate3d(76.9cqw, calc(var(--bridge-width) * -0.0454), 0);
+  }
+}
+@keyframes moon {
+  0%,
+  19.5% {
+    transform: translate3d(0, 9rem, 0);
+  }
+  20.00% {
+    transform: translate3d(10cqw, calc(var(--bridge-width) * -0), 0);
+  }
+  22.71% {
+    transform: translate3d(15.86cqw, calc(var(--bridge-width) * -0.0223), 0);
+  }
+  25.43% {
+    transform: translate3d(21.71cqw, calc(var(--bridge-width) * -0.0434), 0);
+  }
+  28.14% {
+    transform: translate3d(27.57cqw, calc(var(--bridge-width) * -0.0623), 0);
+  }
+  30.86% {
+    transform: translate3d(33.43cqw, calc(var(--bridge-width) * -0.0782), 0);
+  }
+  33.57% {
+    transform: translate3d(39.29cqw, calc(var(--bridge-width) * -0.0901), 0);
+  }
+  36.29% {
+    transform: translate3d(45.14cqw, calc(var(--bridge-width) * -0.0975), 0);
+  }
+  39.00% {
+    transform: translate3d(51cqw, calc(var(--bridge-width) * -0.1), 0);
+  }
+  41.71% {
+    transform: translate3d(56.86cqw, calc(var(--bridge-width) * -0.0975), 0);
+  }
+  44.43% {
+    transform: translate3d(62.71cqw, calc(var(--bridge-width) * -0.0901), 0);
+  }
+  47.14% {
+    transform: translate3d(68.57cqw, calc(var(--bridge-width) * -0.0782), 0);
+  }
+  49.86% {
+    transform: translate3d(74.43cqw, calc(var(--bridge-width) * -0.0623), 0);
+  }
+  52.57% {
+    transform: translate3d(80.29cqw, calc(var(--bridge-width) * -0.0434), 0);
+  }
+  55.29% {
+    transform: translate3d(86.14cqw, calc(var(--bridge-width) * -0.0223), 0);
+  }
+  58.00% {
+    transform: translate3d(92cqw, calc(var(--bridge-width) * -0), 0);
+  }
+  58.5%,
+  100% {
+    transform: translate3d(0, 9rem, 0);
+  }
+}
+
+.bridge {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--bridge-width);
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.hills .far {
+  fill: #1b2a4a;
+  opacity: 0.3;
+}
+.hills .near {
+  fill: #17233f;
+  opacity: 0.42;
+}
+.span {
+  position: absolute;
+  inset: 0 0 var(--water);
+}
+.iron {
+  stroke: #141c30;
+}
+.lit {
+  --piers: #3d5071;
+  color: #93a6c4;
+  stroke: #93a6c4;
+  opacity: 0;
+  animation: lit var(--day-length) linear infinite;
+}
+#ironwork .mass {
+  fill: currentColor;
+}
+#ironwork .piers {
+  fill: var(--piers, currentColor);
+}
+.iron {
+  color: #141c30;
+}
+.lamp {
+  stroke: #ffe9b8;
+  stroke-width: 1;
+}
+.lamp-glow {
+  stroke: #ffc766;
+  stroke-width: 4;
+  opacity: 0.22;
+}
+@keyframes lit {
+  0%,
+  7% {
+    opacity: 0;
+  }
+  14%,
+  58% {
+    opacity: 1;
+  }
+  65%,
+  100% {
+    opacity: 0;
+  }
+}
+.shore path {
+  fill: #0e1628;
+}
+/* The reflection breaks into thin bands that spread towards the viewer. */
+.reflection {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  mask-image: linear-gradient(#000, #0000 92%), repeating-linear-gradient(#000 0 2px, #0005 2px 5px);
+  mask-composite: intersect;
+}
+.reflection .bridge {
+  top: 0;
+  bottom: auto;
+  transform: translateX(-50%) scaleY(-0.72);
+  transform-origin: 50% 0;
+  margin-top: calc(var(--bridge-width) * 0.0982);
+}
+.glitter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2.5rem;
+  width: 5rem;
+  background: radial-gradient(50% 100% at 50% 0, #ffdf9f, #ffdf9f00 82%);
+  mask-image: repeating-linear-gradient(#000 0 1.5px, #0000 1.5px 5px, #000a 5px 6px, #0000 6px 9px);
+}
+.from-sun {
+  animation: glitter-sun var(--day-length) linear infinite;
+}
+.from-moon {
+  background-image: radial-gradient(50% 100% at 50% 0, #dfe8f0, #dfe8f000 80%);
+  opacity: 0;
+  animation: glitter-moon var(--day-length) linear infinite;
+}
+@keyframes glitter-sun {
+  0% {
+    transform: translate3d(76.9cqw, 0, 0);
+    opacity: 0.85;
+  }
+  5% {
+    opacity: 0.8;
+  }
+  6% {
+    transform: translate3d(88cqw, 0, 0);
+  }
+  9%,
+  65% {
+    transform: translate3d(88cqw, 0, 0);
+    opacity: 0;
+  }
+  65.9% {
+    transform: translate3d(88cqw, 0, 0);
+    opacity: 0;
+  }
+  66% {
+    transform: translate3d(14cqw, 0, 0);
+    opacity: 0;
+  }
+  71% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(76.9cqw, 0, 0);
+    opacity: 0.85;
+  }
+}
+@keyframes glitter-moon {
+  0%,
+  18% {
+    transform: translate3d(10cqw, 0, 0);
+    opacity: 0;
+  }
+  26%,
+  54% {
+    opacity: 0.5;
+  }
+  62%,
+  100% {
+    transform: translate3d(92cqw, 0, 0);
+    opacity: 0;
+  }
+}
+.scene[data-still] * {
+  animation-play-state: paused;
+}
+.scene-toggle {
+  position: absolute;
+  right: max(0.75rem, calc(50% - 36.4rem));
+  bottom: 0.5rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  opacity: 0.75;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    background-color 0.2s;
+}
+.scene-toggle:hover,
+.scene-toggle:focus-visible {
+  background: #0e162880;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene * {
+    animation: none !important;
+  }
+  .sun {
+    transform: translate3d(82.08cqw, calc(var(--bridge-width) * -0.0249), 0);
+  }
+  .from-sun {
+    transform: translate3d(82.82cqw, 0, 0);
+  }
+  .scene-toggle {
+    display: none;
+  }
+}
+@media (max-width: 53rem) {
+  .sky::after {
+    background: linear-gradient(#0a142800 20%, #0a142870 50%, #0a142866 76%, #0a142800 92%);
+  }
+}

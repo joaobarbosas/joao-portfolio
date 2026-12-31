@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { BridgeDrawing } from '@/components/bridge-svg';
+import { Icon } from '@/components/icon';
+import { home } from '@/lib/content/home';
 import { CodeExcerpt } from '@/components/code-excerpt';
 import { getProject, projects } from '@/lib/content/projects';
 import { ui } from '@/lib/content/ui';
@@ -36,62 +39,112 @@ export default async function ProjectPage({ params }: { params: Params }) {
   if (!project) notFound();
 
   const t = ui[locale].project;
-  const others = projects.filter((p) => p.slug !== project.slug);
+  const at = projects.indexOf(project);
+  const prev = projects[(at - 1 + projects.length) % projects.length];
+  const next = projects[(at + 1) % projects.length];
 
   return (
-    <article className="page">
-      <h1>{project.name}</h1>
-      <p>{project.summary[locale]}</p>
-      <p>
-        {project.stack.join(', ')}. <a href={project.repo}>{project.repo.replace('https://', '')}</a>
-      </p>
+    <article className="case" id="content" tabIndex={-1}>
+      <header className="wrap case-head">
+        <h1>{project.name}</h1>
+        <p className="lead">{project.summary[locale]}</p>
+        <dl>
+          <div>
+            <dt>{t.type}</dt>
+            <dd>{project.kind[locale]}</dd>
+          </div>
+          <div>
+            <dt>{t.stack}</dt>
+            <dd>{project.stack.join(', ')}</dd>
+          </div>
+          <div>
+            <dt>{t.source}</dt>
+            <dd>
+              <a href={project.repo}>
+                {project.repo.replace('https://', '')} <Icon name="external" />
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </header>
 
-      <h2>{t.context}</h2>
-      <p>{project.context[locale]}</p>
-      <p>{project.problem[locale]}</p>
+      <div className="wrap">
+        <Block title={t.context}>
+          <p>{project.context[locale]}</p>
+          <p>{project.problem[locale]}</p>
+        </Block>
 
-      <h2>{t.architecture}</h2>
-      <ol>
-        {project.flow.map((s, i) => (
-          <li key={i}>
-            {s.label[locale]}: {s.tech}
-            {s.note && `. ${s.note[locale]}`}
-          </li>
-        ))}
-      </ol>
+        <section className="case-wide">
+          <h2>{t.architecture}</h2>
+          <ol className="flow" role="list" style={{ '--steps': project.flow.length } as React.CSSProperties}>
+            {project.flow.map((s, i) => (
+              <li key={i}>
+                <strong>{s.label[locale]}</strong>
+                <span>{typeof s.tech === 'string' ? s.tech : s.tech[locale]}</span>
+                {s.note && <small>{s.note[locale]}</small>}
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      <h2>{t.fromCode}</h2>
-      <CodeExcerpt artifact={project.artifact} locale={locale} />
+        <section className="case-wide">
+          <h2>{t.fromCode}</h2>
+          <CodeExcerpt artifact={project.artifact} locale={locale} />
+        </section>
 
-      <h2>{t.decisions}</h2>
-      {project.decisions.map((d) => (
-        <div key={d.title.en}>
-          <h3>{d.title[locale]}</h3>
-          <p>{d.body[locale]}</p>
-        </div>
-      ))}
+        <Block title={t.decisions}>
+          {project.decisions.map((d) => (
+            <div key={d.title.en} className="decision">
+              <h3>{d.title[locale]}</h3>
+              <p>{d.body[locale]}</p>
+            </div>
+          ))}
+        </Block>
 
-      <h2>{t.quality}</h2>
-      <List items={project.quality[locale]} />
+        <Block title={t.quality}>
+          <List items={project.quality[locale]} />
+        </Block>
 
-      <h2>{t.limitations}</h2>
-      <List items={project.limitations[locale]} />
+        <Block title={t.limitations}>
+          <List items={project.limitations[locale]} />
+        </Block>
+      </div>
 
-      <h2>{t.others}</h2>
-      <ul>
-        {others.map((o) => (
-          <li key={o.slug}>
-            <Link href={`/${locale}/projects/${o.slug}`}>{o.name}</Link>
-          </li>
-        ))}
-      </ul>
+      <footer className="closing">
+        <nav className="wrap" aria-label={home[locale].projects.title}>
+          <Link href={`/${locale}/projects/${prev.slug}`}>
+            <small>{t.previous}</small>
+            <span>
+              <Icon name="left" />
+              {prev.name}
+            </span>
+          </Link>
+          <Link href={`/${locale}/projects/${next.slug}`}>
+            <small>{t.next}</small>
+            <span>
+              {next.name}
+              <Icon name="right" />
+            </span>
+          </Link>
+        </nav>
+        <BridgeDrawing className="iron" />
+      </footer>
     </article>
+  );
+}
+
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="facts">
+      <h2>{title}</h2>
+      <div className="body-text">{children}</div>
+    </section>
   );
 }
 
 function List({ items }: { items: string[] }) {
   return (
-    <ul>
+    <ul role="list">
       {items.map((x) => (
         <li key={x}>{x}</li>
       ))}

@@ -2,14 +2,24 @@ import type { Localized } from '../i18n';
 import { site } from '../site';
 
 type Job = { role: string; company: string; when: string; about: string; bullets: string[]; stack: string; demo?: boolean };
-type Project = { name: string; year?: string; text: string; bullets?: string[]; stack: string; links: { label: string; href: string }[] };
+export type Project = {
+  name: string;
+  year?: string;
+  text: string;
+  bullets?: string[];
+  stack: string;
+  links: { label: string; href: string }[];
+  evidence?: 'bankradar' | 'thoughts';
+};
 type Home = {
+  navLabel: string;
+  nav: { experience: string; projects: string; contact: string };
   role: string;
   place: string;
   summary: string[];
   resume: string;
   experience: { title: string; stack: string; jobs: Job[] };
-  projects: { title: string; items: Project[] };
+  projects: { title: string; shots: [string, string]; items: Project[] };
   skills: { title: string; rows: [string, string][] };
   education: { title: string; rows: [string, string][] };
   contact: { title: string; email: string };
@@ -20,6 +30,8 @@ const gh = (repo: string) => `${site.github}/${repo}`;
 /** Homepage copy. It must match the resumes in public/cv; nothing here should be rounded up. */
 export const home: Localized<Home> = {
   en: {
+    navLabel: 'Sections',
+    nav: { experience: 'Experience', projects: 'Projects', contact: 'Contact' },
     role: 'Full Stack Developer, focused on Java and Spring Boot',
     place: 'Florianópolis, Brazil (UTC-3)',
     summary: [
@@ -87,6 +99,10 @@ export const home: Localized<Home> = {
     },
     projects: {
       title: 'Projects',
+      shots: [
+        'Your Home homepage, with the property search over a photo of the Hercílio Luz bridge',
+        'Search results with filters and rental listings',
+      ],
       items: [
         {
           name: 'Your Home',
@@ -102,6 +118,7 @@ export const home: Localized<Home> = {
         },
         {
           name: 'BankRadar',
+          evidence: 'bankradar',
           year: '2026',
           text: 'Collects the credit rates published by the Central Bank of Brazil, stores them in a database and sends an email when a rate falls below a set limit. Rate parsing and the alert rule have automated tests; the data collection does not.',
           stack: 'C#, .NET, Playwright, MySQL, xUnit',
@@ -112,6 +129,7 @@ export const home: Localized<Home> = {
         },
         {
           name: 'Thoughts Manager',
+          evidence: 'thoughts',
           year: '2025',
           text: 'A web application with user accounts and personal notes. I fixed an access control flaw that allowed one user to edit another user’s notes, and wrote automated tests to prevent it from returning.',
           stack: 'Node.js, Express, MySQL',
@@ -142,6 +160,8 @@ export const home: Localized<Home> = {
     contact: { title: 'Contact', email: 'Email' },
   },
   pt: {
+    navLabel: 'Seções',
+    nav: { experience: 'Experiência', projects: 'Projetos', contact: 'Contato' },
     role: 'Desenvolvedor Full Stack, com foco em Java e Spring Boot',
     place: 'Florianópolis, Brasil (UTC-3)',
     summary: [
@@ -209,6 +229,10 @@ export const home: Localized<Home> = {
     },
     projects: {
       title: 'Projetos',
+      shots: [
+        'Página inicial da Your Home, com a busca de imóveis sobre uma foto da Ponte Hercílio Luz',
+        'Resultados da busca, com filtros e imóveis para alugar',
+      ],
       items: [
         {
           name: 'Your Home',
@@ -224,6 +248,7 @@ export const home: Localized<Home> = {
         },
         {
           name: 'BankRadar',
+          evidence: 'bankradar',
           year: '2026',
           text: 'Coleta as taxas de crédito publicadas pelo Banco Central, grava em banco de dados e envia um e-mail quando uma taxa fica abaixo do limite definido. A leitura das taxas e a regra de alerta têm testes automatizados; a coleta ainda não.',
           stack: 'C#, .NET, Playwright, MySQL, xUnit',
@@ -234,6 +259,7 @@ export const home: Localized<Home> = {
         },
         {
           name: 'Thoughts Manager',
+          evidence: 'thoughts',
           year: '2025',
           text: 'Aplicação web com contas de usuário e anotações pessoais. Corrigi uma falha de controle de acesso que permitia a um usuário editar anotações de outro e escrevi testes automatizados para evitar que ela volte a ocorrer.',
           stack: 'Node.js, Express, MySQL',

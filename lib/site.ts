@@ -1,6 +1,6 @@
 export const site = {
   name: 'João Pedro Sanches',
-  photo: 'https://avatars.githubusercontent.com/u/169103472?v=4&s=264',
+  photo: '/img/joao.webp',
   email: 'joaopedrosanches370@gmail.com',
   github: 'https://github.com/joaobarbosas',
   linkedin: 'https://www.linkedin.com/in/joaopedrosanchess/',

@@ -1,10 +1,12 @@
 # João Pedro Sanches, portfolio
 
-Bilingual (English / Brazilian Portuguese) portfolio built with **Next.js 16, React 19, TypeScript and Tailwind CSS v4**. No CMS, database or environment secrets.
+Bilingual (English / Brazilian Portuguese) portfolio built with **Next.js 16, React 19, TypeScript and plain CSS**. No CMS, database or environment secrets.
 
 ## Design
 
-One column of text under the Hercílio Luz bridge, where a day passes every 80 seconds (CSS only, with a pause button). Facility includes a short simulation of an automated loan application with fictional data (`components/automation-demo.tsx`). The photo comes from João's GitHub account.
+The page opens with the Hercílio Luz bridge, in Florianópolis, where João lives. A day passes over it every 140 seconds. The geometry lives in `lib/bridge-drawing.ts` and the light in `app/styles/scene.css`; only opacity and transform are animated, the scene stops off screen, it has a pause button and it stays still with reduced motion.
+
+The rest is text: dates in the margin, one column to read, and one piece of real evidence for each project (screens of Your Home, parser test cases, the query that was fixed). Facility has a short simulation with fictional data (`components/automation-demo.tsx`).
 
 ## Run locally
 
@@ -30,17 +32,17 @@ npm run build && npm start
 ## Internationalisation
 
 - URLs: `/en/...` and `/pt/...`; hreflang alternates (`en`, `pt-BR`, `x-default`) on every page and in the sitemap.
-- Switching language keeps the current page and, on the homepage, the section being read.
+- Switching language keeps the current page.
 - The choice is saved in the `NEXT_LOCALE` cookie (1 year) and used when visiting `/`.
 
 ## Resume / Currículo
 
 The interface is ready for one PDF per language. Add the real files with these exact names:
 
-| Locale | File | Button label |
-| --- | --- | --- |
-| `/en` | `public/cv/joao-pedro-sanches-resume-en.pdf` | Resume (PDF) |
-| `/pt` | `public/cv/joao-pedro-sanches-curriculo-pt.pdf` | Currículo (PDF) |
+| Locale | File |
+| --- | --- |
+| `/en` | `public/cv/joao-pedro-sanches-resume-en.pdf` |
+| `/pt` | `public/cv/joao-pedro-sanches-curriculo-pt.pdf` |
 
 Existence is checked at build time (`lib/resume.ts`): a missing file renders no button, so there are never broken links. Rebuild after adding them.
 

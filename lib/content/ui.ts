@@ -7,8 +7,9 @@ import type { Localized } from '../i18n';
 export const ui = {
   en: {
     meta: {
-      title: "João Pedro Sanches, Full Stack Developer (Java, Spring Boot, React)",
-      description: "Full stack developer in Florianópolis, Brazil. Java and Spring Boot, C#/.NET, React and Next.js. Experience in healthcare, payroll lending, instant payments and process automation.",
+      title: 'João Pedro Sanches, Full Stack Developer (Java, Spring Boot, React)',
+      description:
+        'Full stack developer in Florianópolis, Brazil. Java and Spring Boot, C#/.NET, React and Next.js. Experience in healthcare, payroll lending, instant payments and process automation.',
     },
     skip: 'Skip to content',
     project: {
@@ -18,7 +19,11 @@ export const ui = {
       decisions: 'Technical decisions',
       quality: 'Tests',
       limitations: 'Limitations',
-      others: 'Other projects',
+      previous: 'Previous project',
+      next: 'Next project',
+      stack: 'Technologies',
+      source: 'Source code',
+      type: 'Type',
     },
     notFound: {
       title: 'This page doesn’t exist.',
@@ -28,8 +33,9 @@ export const ui = {
   },
   pt: {
     meta: {
-      title: "João Pedro Sanches, Desenvolvedor Full Stack (Java, Spring Boot, React)",
-      description: "Desenvolvedor full stack em Florianópolis. Java e Spring Boot, C#/.NET, React e Next.js. Experiência em saúde, crédito consignado, pagamentos instantâneos e automação de processos.",
+      title: 'João Pedro Sanches, Desenvolvedor Full Stack (Java, Spring Boot, React)',
+      description:
+        'Desenvolvedor full stack em Florianópolis. Java e Spring Boot, C#/.NET, React e Next.js. Experiência em saúde, crédito consignado, pagamentos instantâneos e automação de processos.',
     },
     skip: 'Pular para o conteúdo',
     project: {
@@ -39,7 +45,11 @@ export const ui = {
       decisions: 'Decisões técnicas',
       quality: 'Testes',
       limitations: 'Limitações',
-      others: 'Outros projetos',
+      previous: 'Projeto anterior',
+      next: 'Próximo projeto',
+      stack: 'Tecnologias',
+      source: 'Código-fonte',
+      type: 'Tipo',
     },
     notFound: {
       title: 'Esta página não existe.',
@@ -48,5 +58,3 @@ export const ui = {
     },
   },
 } satisfies Localized<unknown>;
-
-export type UI = (typeof ui)['en'];

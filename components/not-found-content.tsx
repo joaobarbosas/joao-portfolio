@@ -10,7 +10,7 @@ export function NotFoundContent() {
   const locale = isLocale(segment) ? segment : defaultLocale;
   const t = ui[locale].notFound;
   return (
-    <div className="page">
+    <div className="wrap not-found" id="content" tabIndex={-1}>
       <h1>{t.title}</h1>
       <p>{t.body}</p>
       <p>

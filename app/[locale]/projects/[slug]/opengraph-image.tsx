@@ -15,8 +15,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   const locale = isLocale(raw) ? raw : defaultLocale;
   const project = getProject(slug) ?? projects[0];
   return ogCard({
-    kicker: 'João Pedro Sanches',
     title: project.name,
-    subtitle: project.summary[locale],
+    subtitle: project.kind[locale],
   });
 }

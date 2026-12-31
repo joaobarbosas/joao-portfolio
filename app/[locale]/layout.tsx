@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import localFont from 'next/font/local';
 import '../globals.css';
+import { BridgeDefs } from '@/components/bridge-svg';
 import { SiteHeader } from '@/components/site-header';
 import { htmlLang, isLocale, locales, ogLocale } from '@/lib/i18n';
 import { ui } from '@/lib/content/ui';
@@ -17,8 +18,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#161616' },
+    { media: '(prefers-color-scheme: light)', color: '#26304f' },
+    { media: '(prefers-color-scheme: dark)', color: '#26304f' },
   ],
 };
 
@@ -56,9 +57,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={htmlLang[locale]} className={`${sans.variable} ${mono.variable}`}>
       <body>
-        <a href="#main" className="skip">
+        <a href="#content" className="skip">
           {t.skip}
         </a>
+        <BridgeDefs />
         <SiteHeader locale={locale} name={site.name} />
         <main id="main" tabIndex={-1}>
           {children}
