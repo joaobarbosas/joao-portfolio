@@ -44,16 +44,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div>
             <h1>{site.name}</h1>
             <p className="role">{t.role}</p>
+            <p className="when">{t.place}</p>
           </div>
         </div>
-        {t.summary.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
         <p className="actions">
           {cv && <a href={cv}>{t.resume}</a>}
           <a href={site.linkedin}>LinkedIn</a>
           <a href={site.github}>GitHub</a>
+          <a href={`mailto:${site.email}`}>{t.contact.email}</a>
         </p>
+        {t.summary.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
 
         <section id="experience">
           <h2>{t.experience.title}</h2>
@@ -127,7 +129,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         <section id="contact">
           <h2>{t.contact.title}</h2>
-          <p>{t.contact.text}</p>
           <dl className="rows">
             <div>
               <dt>{t.contact.email}</dt>

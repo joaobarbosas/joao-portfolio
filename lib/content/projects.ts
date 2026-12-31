@@ -133,8 +133,8 @@ public static class RateParser
       },
     ],
     context: {
-      en: 'Credit rates published by the Central Bank of Brazil change over time, and following them by hand means opening the same page, reading the same table and comparing numbers. BankRadar automates that loop end to end: collect, store, evaluate, notify.',
-      pt: 'As taxas de crédito publicadas pelo Banco Central mudam com o tempo, e acompanhá-las manualmente significa abrir a mesma página, ler a mesma tabela e comparar números. O BankRadar automatiza esse ciclo de ponta a ponta: coletar, armazenar, avaliar e notificar.',
+      en: 'Credit rates published by the Central Bank of Brazil change over time, and following them by hand means opening the same page, reading the same table and comparing numbers. BankRadar does this on its own and only sends an email when there is something to see.',
+      pt: 'As taxas de crédito publicadas pelo Banco Central mudam com o tempo, e acompanhá-las manualmente significa abrir a mesma página, ler a mesma tabela e comparar números. O BankRadar faz isso sozinho e só envia um e-mail quando há algo para ver.',
     },
     problem: {
       en: 'The data sits in a table rendered in the browser, the values use Brazilian number formatting, and the useful output is a decision (“is any monthly rate below 2%?”), not a spreadsheet.',
@@ -470,8 +470,8 @@ static async updateToughtSave(req, res) {
       pt: 'Uma aplicação web clássica baseada em contas: as pessoas se cadastram, entram e gerenciam anotações curtas (os “pensamentos”) que podem ser buscadas e filtradas.',
     },
     problem: {
-      en: 'The hard part of a CRUD app isn’t the CRUD. It’s making sure a signed-in user can only change their own records, even when they craft a request by hand.',
-      pt: 'A parte difícil de um CRUD não é o CRUD. É garantir que um usuário autenticado só altere os próprios registros, mesmo quando monta uma requisição manualmente.',
+      en: 'When I came back to this project, I found that a signed-in user could change another person’s notes by crafting a request by hand. I changed the queries to also check who owns the record and added regression tests.',
+      pt: 'Ao voltar a este projeto, encontrei uma falha: um usuário autenticado conseguia alterar anotações de outra pessoa montando uma requisição manualmente. Corrigi as consultas para verificar também o dono do registro e adicionei testes de regressão.',
     },
     modules: [
       { path: 'index.js', role: { en: 'Express app, sessions, middleware and routing', pt: 'App Express, sessões, middlewares e rotas' } },

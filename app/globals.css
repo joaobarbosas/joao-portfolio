@@ -166,7 +166,7 @@ code {
 .sky {
   container-type: size;
   position: relative;
-  height: clamp(180px, 23vw, 300px);
+  height: clamp(136px, 19vw, 250px);
   overflow: hidden;
   background: #ea7750;
   animation: sky 80s linear infinite;
@@ -407,7 +407,7 @@ code {
 }
 
 .role {
-  margin: 0 0 1.5rem;
+  margin: 0 0 0.35rem;
   font-size: 1.25rem;
   line-height: 1.4;
 }
@@ -521,5 +521,21 @@ section h3 {
   .under-sky,
   .demo {
     display: none;
+  }
+}
+
+/* Small screens: name, role and links on the first screen */
+@media (max-width: 39.99rem) {
+  .bridge {
+    width: 620px;
+  }
+  .under-sky {
+    padding-block: 0.6rem 1.25rem;
+  }
+  .intro img {
+    float: right;
+    width: 88px;
+    height: 88px;
+    margin: 0.2rem 0 0.5rem 1rem;
   }
 }
