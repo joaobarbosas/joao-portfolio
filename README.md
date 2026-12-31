@@ -4,7 +4,7 @@ Bilingual (English / Brazilian Portuguese) portfolio built with **Next.js 16, Re
 
 ## Design
 
-One column of text, black on white, links in blue. No animation. The photo comes from João's GitHub account.
+One column of text under the Hercílio Luz bridge. The sky and the page colours follow the time in Florianópolis (`lib/sky-script.ts`), and dragging the sun changes the hour. Under Facility there is a small race: type a made-up loan application, then watch a bot do it (`components/robot-race.tsx`). The photo comes from João's GitHub account.
 
 ## Run locally
 

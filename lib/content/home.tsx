@@ -6,12 +6,13 @@ const A = ({ href, children }: { href: string; children: ReactNode }) => <a href
 const mail = <A href={`mailto:${site.email}`}>{site.email}</A>;
 const gh = (repo: string) => `${site.github}/${repo}`;
 
-type Job = { name: string; when: string; text: ReactNode[] };
+type Job = { name: string; when: string; text: ReactNode[]; race?: boolean };
 type Home = {
   intro: ReactNode[];
   work: { title: string; jobs: Job[] };
   yourHome: { title: string; text: ReactNode[] };
-  code: { title: string; items: { slug?: string; name: string; text: ReactNode; more?: string; source: string; repo: string }[] };
+  code: { title: string; items: { slug: string; year: string; name: string; text: ReactNode; more?: string; source: string; repo: string }[] };
+  colophon: string;
   contact: { title: string; text: (cv: string | null) => ReactNode };
 };
 
@@ -35,6 +36,7 @@ export const home: Localized<Home> = {
         },
         {
           name: 'Facility Consignado',
+          race: true,
           when: 'December 2025 to August 2026',
           text: [
             'A payroll loan company. Every partner bank had its own system, with its own screens and rules, and the work was done by hand in each one. I wrote the bots that took it over: more than 15, one per bank, in C# with Selenium and Playwright.',
@@ -68,6 +70,7 @@ export const home: Localized<Home> = {
         {
           slug: 'bankradar',
           name: 'BankRadar',
+          year: '2026',
           text: 'Reads credit rates from the Central Bank of Brazil and emails me when one drops below 2% a month. C#, Playwright and MySQL. The rate parser has tests; the scraper doesn’t.',
           more: 'How it works',
           source: 'Source',
@@ -76,6 +79,7 @@ export const home: Localized<Home> = {
         {
           slug: 'thoughts-manager',
           name: 'Thoughts Manager',
+          year: '2025',
           text: 'An old study project in Node.js. I went back to it to fix a bug that let one user edit another user’s notes, and wrote tests so it stays fixed.',
           more: 'How it works',
           source: 'Source',
@@ -84,6 +88,7 @@ export const home: Localized<Home> = {
         {
           slug: 'surfhouseweb',
           name: 'SurfHouseWeb',
+          year: '2026',
           text: 'A landing page that plays 193 frames on a canvas as you scroll. An experiment, and heavy on phones.',
           more: 'How it works',
           source: 'Source',
@@ -91,6 +96,7 @@ export const home: Localized<Home> = {
         },
       ],
     },
+    colophon: 'The bridge is the Hercílio Luz. The colours of this page follow the hour in Florianópolis.',
     contact: {
       title: 'Contact',
       text: (cv) => (
@@ -124,6 +130,7 @@ export const home: Localized<Home> = {
         },
         {
           name: 'Facility Consignado',
+          race: true,
           when: 'Dezembro de 2025 a agosto de 2026',
           text: [
             'Empresa de crédito consignado. Cada banco parceiro tinha o seu sistema, com telas e regras próprias, e o trabalho era feito à mão em cada um. Escrevi os robôs que assumiram isso: mais de 15, um por banco, em C# com Selenium e Playwright.',
@@ -157,6 +164,7 @@ export const home: Localized<Home> = {
         {
           slug: 'bankradar',
           name: 'BankRadar',
+          year: '2026',
           text: 'Lê as taxas de crédito do Banco Central e me manda um e-mail quando alguma fica abaixo de 2% ao mês. C#, Playwright e MySQL. A leitura das taxas tem testes; a coleta, não.',
           more: 'Como funciona',
           source: 'Código',
@@ -165,6 +173,7 @@ export const home: Localized<Home> = {
         {
           slug: 'thoughts-manager',
           name: 'Thoughts Manager',
+          year: '2025',
           text: 'Projeto antigo de estudo em Node.js. Voltei nele para corrigir um erro que deixava um usuário editar a anotação de outro, e escrevi testes para não acontecer de novo.',
           more: 'Como funciona',
           source: 'Código',
@@ -173,6 +182,7 @@ export const home: Localized<Home> = {
         {
           slug: 'surfhouseweb',
           name: 'SurfHouseWeb',
+          year: '2026',
           text: 'Landing page que passa 193 quadros em um canvas conforme você rola. É um experimento, e pesa no celular.',
           more: 'Como funciona',
           source: 'Código',
@@ -180,6 +190,7 @@ export const home: Localized<Home> = {
         },
       ],
     },
+    colophon: 'A ponte é a Hercílio Luz. As cores da página acompanham a hora em Florianópolis.',
     contact: {
       title: 'Contato',
       text: (cv) => (

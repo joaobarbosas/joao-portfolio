@@ -1,24 +1,58 @@
+/* Colours follow the time of day in Florianópolis (data-sky, set by lib/sky-script.ts). */
 :root {
-  --bg: #fff;
-  --text: #1a1a1a;
-  --soft: #666;
-  --line: #ddd;
-  --code: #f5f5f3;
-  --mark: #fff3c4;
-  --link: #0b57c4;
-  --visited: #6b3fa0;
-  color-scheme: light dark;
+  --bg: #fbfaf6;
+  --text: #17211f;
+  --soft: #595d58;
+  --code: #eeede6;
+  --mark: #ffe9a3;
+  --link: #00578a;
+  --sky: #a9d3e6;
+  --sea: #2f7f95;
+  --iron: #1b2a30;
+  --sun: #ffd23f;
+  color-scheme: light;
 }
+:root[data-sky='dawn'] {
+  --bg: #fdf5ee;
+  --link: #96350f;
+  --sky: #f3c3a2;
+  --sea: #6b8794;
+  --sun: #fff3c4;
+}
+:root[data-sky='dusk'] {
+  --bg: #fbeee4;
+  --code: #f3e0d2;
+  --text: #2a1a1c;
+  --soft: #6b5350;
+  --link: #96290f;
+  --sky: #ea7750;
+  --sea: #3d3557;
+  --iron: #251a2c;
+  --sun: #ffd873;
+}
+:root[data-sky='night'] {
+  --bg: #0d1424;
+  --text: #e6e8ee;
+  --soft: #9aa5bd;
+  --code: #18223a;
+  --mark: #4a3f1a;
+  --link: #f2b84b;
+  --sky: #13203f;
+  --sea: #080e1c;
+  --iron: #7f8db0;
+  --sun: #eef0e4;
+  color-scheme: dark;
+}
+/* A dark system keeps a dark page at any hour; only the sky changes. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161616;
-    --text: #e4e4e4;
-    --soft: #a0a0a0;
-    --line: #383838;
-    --code: #212121;
-    --mark: #453c17;
-    --link: #82b1ff;
-    --visited: #c5a3f0;
+  :root:root {
+    --bg: #0d1424;
+    --text: #e6e8ee;
+    --soft: #9aa5bd;
+    --code: #18223a;
+    --mark: #4a3f1a;
+    --link: #f2b84b;
+    color-scheme: dark;
   }
 }
 * {
@@ -31,6 +65,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
+  transition: background-color 0.4s;
   font: 400 1.125rem/1.6 var(--font-schibsted), system-ui, sans-serif;
 }
 .page {
@@ -53,14 +88,8 @@ a {
   text-underline-offset: 0.15em;
   text-decoration-thickness: 1px;
 }
-a:visited {
-  color: var(--visited);
-}
 a:hover {
   text-decoration-thickness: 2px;
-}
-.site-header a:visited {
-  color: var(--link);
 }
 :focus-visible {
   outline: 2px solid var(--link);
@@ -82,8 +111,9 @@ h3 {
 }
 h1 {
   margin: 0 0 0.75rem;
-  font-size: 1.875rem;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.1rem, 1.6rem + 2.2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 h2 {
   margin: 3rem 0 0.75rem;
@@ -162,4 +192,219 @@ code {
   margin-top: 0.5rem;
   color: var(--soft);
   font-size: 1rem;
+}
+
+/* Sky and bridge */
+.sky {
+  position: relative;
+  height: clamp(190px, 25vw, 330px);
+  overflow: hidden;
+  background: var(--sky);
+  transition: background-color 0.4s;
+}
+.sky:has(:focus-visible) {
+  outline: 3px solid var(--link);
+  outline-offset: -3px;
+}
+.sun {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: 0 0 -23px -23px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+.bridge {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(100%, 780px);
+  transform: translateX(-50%);
+  overflow: visible;
+  fill: none;
+  stroke: var(--iron);
+}
+.bridge .sea {
+  fill: var(--sea);
+  stroke: none;
+}
+.bridge .lights {
+  stroke: #ffd873;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+[data-sky='night'] .lights {
+  opacity: 1;
+}
+.sky input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.under-sky {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.8rem 2.75rem;
+  color: var(--soft);
+  font-size: 1rem;
+}
+.under-sky p {
+  min-height: 1.6em;
+  margin: 0;
+}
+.under-sky time {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.under-sky button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+/* You against the bot */
+.race {
+  margin: 1.75rem 0 2.5rem;
+}
+.race h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+}
+.desk {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+.slip {
+  padding: 0.9rem 1rem 1rem;
+  background: #fff6c9;
+  color: #2b2614;
+  font: 0.95rem/1.5 var(--font-plex-mono), monospace;
+}
+.slip p {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+.slip dl {
+  margin: 0;
+}
+.slip dl div {
+  display: flex;
+  gap: 0.75rem;
+}
+.slip dt {
+  flex: 0 0 8.2em;
+}
+.slip dd {
+  margin: 0;
+  user-select: none;
+}
+.bank {
+  border: 2px outset #f4f2ec;
+  background: #d6d2c8;
+  color: #111;
+  font: 0.95rem/1.4 Tahoma, Verdana, 'DejaVu Sans', sans-serif;
+  color-scheme: light;
+}
+.bank .bar {
+  margin: 0 0 0.75rem;
+  padding: 0.3rem 0.6rem;
+  background: #1c3f7a;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.bank label {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+  margin: 0 0.75rem 0.45rem;
+}
+.bank input {
+  min-width: 0;
+  padding: 0.4rem;
+  border: 2px inset #f4f2ec;
+  border-radius: 0;
+  background: #fff;
+  color: #111;
+  font: 1rem var(--font-plex-mono), monospace;
+}
+.bank .on input {
+  background: #ffffd0;
+}
+.bank .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin: 0.75rem;
+}
+.bank button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 2px outset #f4f2ec;
+  background: #e2dfd7;
+  color: #111;
+  font: inherit;
+  cursor: pointer;
+}
+.bank button:active {
+  border-style: inset;
+}
+.bank :focus-visible {
+  outline-color: #1c3f7a;
+}
+.bank .status {
+  min-height: 3.4em;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border-top: 1px solid #a7a398;
+}
+@media (min-width: 40rem) {
+  .desk {
+    grid-template-columns: 15.5rem 1fr;
+  }
+  .slip {
+    transform: rotate(-1.2deg);
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+}
+.year {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+footer {
+  margin-top: 4rem;
+  color: var(--soft);
+  font-size: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .sky {
+    transition: none;
+  }
+}
+@media print {
+  .sky,
+  .under-sky,
+  .race {
+    display: none;
+  }
 }
