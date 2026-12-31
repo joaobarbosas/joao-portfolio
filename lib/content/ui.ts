@@ -8,16 +8,16 @@ export const ui = {
   en: {
     meta: {
       title: "João Pedro Sanches, Full Stack Developer (Java, Spring Boot, React)",
-      description: "Full stack developer in Florianópolis, Brazil. Java and Spring Boot, C#/.NET, React and Next.js. Wrote more than 15 automation bots for a payroll loan company and runs a rental platform in production.",
+      description: "Full stack developer in Florianópolis, Brazil. Java and Spring Boot, C#/.NET, React and Next.js. Experience in healthcare, payroll lending, instant payments and process automation.",
     },
     skip: 'Skip to content',
     project: {
       context: 'Context',
       architecture: 'How it works',
-      fromCode: 'From the code',
-      decisions: 'Why I did it this way',
+      fromCode: 'Code excerpt',
+      decisions: 'Technical decisions',
       quality: 'Tests',
-      limitations: 'What it doesn’t do',
+      limitations: 'Limitations',
       others: 'Other projects',
     },
     notFound: {
@@ -29,16 +29,16 @@ export const ui = {
   pt: {
     meta: {
       title: "João Pedro Sanches, Desenvolvedor Full Stack (Java, Spring Boot, React)",
-      description: "Desenvolvedor full stack em Florianópolis. Java e Spring Boot, C#/.NET, React e Next.js. Escreveu mais de 15 robôs de automação para uma empresa de crédito consignado e mantém uma plataforma de aluguel em produção.",
+      description: "Desenvolvedor full stack em Florianópolis. Java e Spring Boot, C#/.NET, React e Next.js. Experiência em saúde, crédito consignado, pagamentos instantâneos e automação de processos.",
     },
     skip: 'Pular para o conteúdo',
     project: {
       context: 'Contexto',
       architecture: 'Como funciona',
-      fromCode: 'Um trecho',
-      decisions: 'Por que fiz assim',
+      fromCode: 'Trecho do código',
+      decisions: 'Decisões técnicas',
       quality: 'Testes',
-      limitations: 'O que ele não faz',
+      limitations: 'Limitações',
       others: 'Outros projetos',
     },
     notFound: {

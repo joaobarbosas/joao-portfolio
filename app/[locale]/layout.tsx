@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import localFont from 'next/font/local';
 import '../globals.css';
-import { skyScript } from '@/lib/sky-script';
 import { SiteHeader } from '@/components/site-header';
 import { htmlLang, isLocale, locales, ogLocale } from '@/lib/i18n';
 import { ui } from '@/lib/content/ui';
@@ -55,9 +54,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = ui[locale];
 
   return (
-    <html suppressHydrationWarning lang={htmlLang[locale]} className={`${sans.variable} ${mono.variable}`}>
+    <html lang={htmlLang[locale]} className={`${sans.variable} ${mono.variable}`}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: skyScript }} />
         <a href="#main" className="skip">
           {t.skip}
         </a>

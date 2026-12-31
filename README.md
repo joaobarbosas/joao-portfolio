@@ -4,7 +4,7 @@ Bilingual (English / Brazilian Portuguese) portfolio built with **Next.js 16, Re
 
 ## Design
 
-One column of text under the Hercílio Luz bridge. The sky and the page colours follow the time in Florianópolis (`lib/sky-script.ts`), and dragging the sun changes the hour. Under Facility there is a small race: type a made-up loan application, then watch a bot do it (`components/robot-race.tsx`). The photo comes from João's GitHub account.
+One column of text under the Hercílio Luz bridge, where a day passes every 80 seconds (CSS only, with a pause button). Facility includes a short simulation of an automated loan application with fictional data (`components/automation-demo.tsx`). The photo comes from João's GitHub account.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ npm run build && npm start
 
 | Path | Purpose |
 | --- | --- |
-| `lib/content/home.tsx` | Homepage text (EN/PT) |
+| `lib/content/home.ts` | Homepage text (EN/PT) |
 | `lib/content/projects.ts` | Project pages, sourced from the repositories |
 | `lib/content/ui.ts` | Metadata, headings and 404 text |
 | `lib/i18n.ts`, `proxy.ts` | Locales and the redirect from `/` |
