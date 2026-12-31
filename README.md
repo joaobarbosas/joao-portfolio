@@ -4,7 +4,7 @@ Bilingual (English / Brazilian Portuguese) portfolio built with **Next.js 16, Re
 
 ## Design
 
-Cool white, green-black ink and one sea green. A single typeface, Schibsted Grotesk, carries the text; IBM Plex Mono appears only in code. The homepage opens with a drawing of 16 bank forms filling in, after the bots João wrote at Facility Consignado (`components/bank-portals.tsx`). Projects are shown through diagrams of their real code (`components/pipeline.tsx`).
+One column of text, black on white, links in blue. No animation. The photo comes from João's GitHub account.
 
 ## Run locally
 
@@ -21,19 +21,11 @@ npm run build && npm start
 
 | Path | Purpose |
 | --- | --- |
-| `lib/content/ui.ts` | Interface copy (EN/PT), toolkit |
-| `lib/content/experience.ts` | Professional experience |
-| `lib/content/projects.ts` | Case studies — every statement sourced from the repositories |
-| `lib/i18n.ts` | Locales, path swapping, Accept-Language matching, preference cookie |
-| `lib/site.ts` | Name, links, time zone, site URL |
+| `lib/content/home.tsx` | Homepage text (EN/PT) |
+| `lib/content/projects.ts` | Project pages, sourced from the repositories |
+| `lib/content/ui.ts` | Metadata, headings and 404 text |
+| `lib/i18n.ts`, `proxy.ts` | Locales and the redirect from `/` |
 | `lib/resume.ts` | Resume PDFs per language |
-| `components/project-explorer.tsx` | Selectable index of secondary projects |
-| `components/code-excerpt.tsx` | Verbatim code excerpts with highlighted lines |
-| `proxy.ts` | Redirects `/` and unprefixed paths: cookie → Accept-Language → English |
-| `app/[locale]/page.tsx` | Homepage |
-| `app/[locale]/projects/[slug]/page.tsx` | Case studies |
-| `app/sitemap.ts`, `app/robots.ts`, `*/opengraph-image.tsx` | SEO, generated OG images |
-| `components/site-header.tsx` | Navigation, active section, language switch, mobile menu |
 
 ## Internationalisation
 

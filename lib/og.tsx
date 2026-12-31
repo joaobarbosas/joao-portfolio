@@ -13,13 +13,13 @@ export function ogCard({ kicker, title, subtitle }: { kicker: string; title: str
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#f7f9f8',
-          color: '#0e1f1b',
+          background: '#ffffff',
+          color: '#1a1a1a',
           padding: '72px 80px',
           fontFamily: 'sans-serif',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 24, color: '#56665f' }}>
+        <div style={{ display: 'flex', fontSize: 24, color: '#666666' }}>
           {kicker}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -27,7 +27,7 @@ export function ogCard({ kicker, title, subtitle }: { kicker: string; title: str
           <div style={{ display: 'flex', marginTop: 40, height: 2, width: '100%', background: '#d0dbd6' }}>
             <div style={{ display: 'flex', width: '42%', height: 2, background: '#00704f' }} />
           </div>
-          <div style={{ display: 'flex', marginTop: 32, fontSize: 34, lineHeight: 1.3, color: '#394a45', maxWidth: 980 }}>{subtitle}</div>
+          <div style={{ display: 'flex', marginTop: 32, fontSize: 34, lineHeight: 1.3, color: '#444444', maxWidth: 980 }}>{subtitle}</div>
         </div>
       </div>
     ),

@@ -137,8 +137,8 @@ public static class RateParser
       pt: 'As taxas de crédito publicadas pelo Banco Central mudam com o tempo, e acompanhá-las manualmente significa abrir a mesma página, ler a mesma tabela e comparar números. O BankRadar automatiza esse ciclo de ponta a ponta: coletar, armazenar, avaliar e notificar.',
     },
     problem: {
-      en: 'The data sits in a table rendered in the browser, the values use Brazilian number formatting, and the useful output is a decision — “is any monthly rate below 2%?” — not a spreadsheet.',
-      pt: 'Os dados estão em uma tabela renderizada no navegador, os valores usam formatação numérica brasileira e o resultado útil é uma decisão — “alguma taxa mensal está abaixo de 2%?” — e não uma planilha.',
+      en: 'The data sits in a table rendered in the browser, the values use Brazilian number formatting, and the useful output is a decision (“is any monthly rate below 2%?”), not a spreadsheet.',
+      pt: 'Os dados estão em uma tabela renderizada no navegador, os valores usam formatação numérica brasileira e o resultado útil é uma decisão (“alguma taxa mensal está abaixo de 2%?”), e não uma planilha.',
     },
     modules: [
       { path: 'Program.cs', role: { en: 'Orchestrates a run: collect, insert, evaluate, notify', pt: 'Orquestra a execução: coleta, inserção, avaliação e alerta' } },
@@ -174,8 +174,8 @@ public static class RateParser
       {
         title: { en: 'Parameterized SQL through Dapper', pt: 'SQL parametrizado com Dapper' },
         body: {
-          en: 'Records are inserted with Dapper using named parameters — a light data layer, with no SQL assembled through string concatenation.',
-          pt: 'Os registros são inseridos com Dapper usando parâmetros nomeados — uma camada de dados leve, sem SQL montado por concatenação de strings.',
+          en: 'Records are inserted with Dapper using named parameters, a light data layer, with no SQL assembled through string concatenation.',
+          pt: 'Os registros são inseridos com Dapper usando parâmetros nomeados, uma camada de dados leve, sem SQL montado por concatenação de strings.',
         },
       },
       {
@@ -233,7 +233,7 @@ public static class RateParser
     scope: { en: "Personal project · command-line tool for local use and CI", pt: "Projeto pessoal · ferramenta de linha de comando para uso local e CI" },
     artifact: {
       kind: 'output',
-      file: "README.md — Python 3.12",
+      file: "README.md, Python 3.12",
       caption: { en: "Actual output for a broken file, as documented in the repository. Exit code 1.", pt: "Saída real para um arquivo quebrado, documentada no repositório. Exit code 1." },
       text: `$ printf 'def broken(:\\n' > /tmp/review-lab-example/broken.py
 $ code-review-lab /tmp/review-lab-example
@@ -387,10 +387,10 @@ $ code-review-lab /tmp/review-lab-example
     repo: 'https://github.com/joaobarbosas/toughts',
     kind: { en: 'Full stack web application', pt: 'Aplicação web full stack' },
     stack: ['Node.js', 'Express', 'Handlebars', 'Sequelize', 'MySQL 8', 'bcryptjs', 'node:test'],
-    tagline: { en: "Node.js and MySQL app with accounts and notes, where ownership is enforced inside every edit and delete query — and covered by tests.", pt: "Aplicação Node.js e MySQL com contas e anotações, em que a autorização fica dentro de cada consulta de edição e exclusão — e é coberta por testes." },
+    tagline: { en: "Node.js and MySQL app with accounts and notes, where ownership is enforced inside every edit and delete query, and covered by tests.", pt: "Aplicação Node.js e MySQL com contas e anotações, em que a autorização fica dentro de cada consulta de edição e exclusão, e é coberta por testes." },
     summary: {
-      en: 'A server-rendered Node.js application with user accounts and personal notes, where every edit and delete is scoped to the signed-in user — with tests proving one user can’t change another’s data.',
-      pt: 'Aplicação Node.js renderizada no servidor, com contas de usuário e anotações pessoais, em que toda edição e exclusão é restrita ao usuário autenticado — com testes que comprovam que ninguém altera os dados de outra pessoa.',
+      en: 'A server-rendered Node.js application with user accounts and personal notes, where every edit and delete is scoped to the signed-in user, with tests proving one user can’t change another’s data.',
+      pt: 'Aplicação Node.js renderizada no servidor, com contas de usuário e anotações pessoais, em que toda edição e exclusão é restrita ao usuário autenticado, com testes que comprovam que ninguém altera os dados de outra pessoa.',
     },
     scope: { en: "Personal project · built to practice authentication and authorization end to end", pt: "Projeto pessoal · criado para praticar autenticação e autorização de ponta a ponta" },
     artifact: {
@@ -466,8 +466,8 @@ static async updateToughtSave(req, res) {
       },
     ],
     context: {
-      en: 'A classic account-based web application: people register, sign in and manage short notes — “thoughts” — that can be searched and filtered.',
-      pt: 'Uma aplicação web clássica baseada em contas: as pessoas se cadastram, entram e gerenciam anotações curtas — os “pensamentos” — que podem ser buscadas e filtradas.',
+      en: 'A classic account-based web application: people register, sign in and manage short notes (“thoughts”) that can be searched and filtered.',
+      pt: 'Uma aplicação web clássica baseada em contas: as pessoas se cadastram, entram e gerenciam anotações curtas (os “pensamentos”) que podem ser buscadas e filtradas.',
     },
     problem: {
       en: 'The hard part of a CRUD app isn’t the CRUD. It’s making sure a signed-in user can only change their own records, even when they craft a request by hand.',
@@ -537,8 +537,8 @@ static async updateToughtSave(req, res) {
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Framer Motion', 'Canvas API', 'Playwright'],
     tagline: { en: "Scroll-driven landing page that draws a 193-frame image sequence on canvas, with reduced-motion support and Playwright tests at three viewport sizes.", pt: "Landing page guiada pela rolagem que desenha uma sequência de 193 frames em canvas, com suporte a movimento reduzido e testes Playwright em três tamanhos de tela." },
     summary: {
-      en: 'A demonstration landing page whose hero is an image sequence drawn on canvas as you scroll — 193 frames driven by scroll position instead of a video element being seeked.',
-      pt: 'Landing page demonstrativa cujo hero é uma sequência de imagens desenhada em canvas conforme a rolagem — 193 frames controlados pela posição do scroll, em vez de um vídeo sendo avançado.',
+      en: 'A demonstration landing page whose hero is an image sequence drawn on canvas as you scroll, 193 frames driven by scroll position instead of a video element being seeked.',
+      pt: 'Landing page demonstrativa cujo hero é uma sequência de imagens desenhada em canvas conforme a rolagem, 193 frames controlados pela posição do scroll, em vez de um vídeo sendo avançado.',
     },
     scope: { en: "Concept site for a fictional brand · not deployed while the media licensing is unconfirmed", pt: "Site conceitual para uma marca fictícia · não publicado enquanto o licenciamento das mídias não for confirmado" },
     artifact: {
@@ -635,7 +635,7 @@ const scheduleDraw = () => {
         title: { en: 'Reduced motion as a first-class state', pt: 'Movimento reduzido como estado de primeira classe' },
         body: {
           en: 'Visitors who prefer reduced motion get a static first frame, a one-viewport hero and no CSS animation, and initially only that frame is loaded. The component also reacts if the preference changes mid-visit.',
-          pt: 'Quem prefere movimento reduzido vê um primeiro frame estático, um hero com a altura de uma tela e nenhuma animação CSS — e inicialmente só esse frame é carregado. O componente também reage se a preferência mudar durante a visita.',
+          pt: 'Quem prefere movimento reduzido vê um primeiro frame estático, um hero com a altura de uma tela e nenhuma animação CSS, e inicialmente só esse frame é carregado. O componente também reage se a preferência mudar durante a visita.',
         },
       },
     ],

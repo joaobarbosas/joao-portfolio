@@ -1,6 +1,5 @@
 import { ogCard, ogSize } from '@/lib/og';
-import { isLocale, defaultLocale, locales } from '@/lib/i18n';
-import { ui } from '@/lib/content/ui';
+import { locales } from '@/lib/i18n';
 
 export const size = ogSize;
 export const contentType = 'image/png';
@@ -10,9 +9,6 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale: raw } = await params;
-  const locale = isLocale(raw) ? raw : defaultLocale;
-  const t = ui[locale];
-  return ogCard({ kicker: t.hero.location, title: 'João Pedro Sanches', subtitle: t.hero.specialty });
+export default function Image() {
+  return ogCard({ kicker: 'Florianópolis, Brasil', title: 'João Pedro Sanches', subtitle: 'Java, Spring Boot, React, Next.js' });
 }

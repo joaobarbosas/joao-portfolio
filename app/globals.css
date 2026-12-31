@@ -1,557 +1,165 @@
-@import 'tailwindcss';
-
-/* ───────────────────────── Tokens ─────────────────────────
-   Cool white, green-black ink and one sea green for actions and
-   progress. Text colours meet WCAG AA on both themes. */
 :root {
-  --paper: #f7f9f8;
-  --paper-2: #e6eeea;
-  --ink: #0e1f1b;
-  --ink-2: #394a45;
-  --ink-3: #56665f;
-  --rule: #d0dbd6;
-  --rule-strong: #96a8a1;
-  --signal: #00704f;
-  --on-ink: #f7f9f8;
-  color-scheme: light;
+  --bg: #fff;
+  --text: #1a1a1a;
+  --soft: #666;
+  --line: #ddd;
+  --code: #f5f5f3;
+  --mark: #fff3c4;
+  --link: #0b57c4;
+  --visited: #6b3fa0;
+  color-scheme: light dark;
 }
-
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0c1513;
-    --paper-2: #13211d;
-    --ink: #e6efeb;
-    --ink-2: #b3c2bc;
-    --ink-3: #8d9e97;
-    --rule: #233430;
-    --rule-strong: #48605a;
-    --signal: #4fd3a5;
-    --on-ink: #0c1513;
-    color-scheme: dark;
+    --bg: #161616;
+    --text: #e4e4e4;
+    --soft: #a0a0a0;
+    --line: #383838;
+    --code: #212121;
+    --mark: #453c17;
+    --link: #82b1ff;
+    --visited: #c5a3f0;
   }
 }
-
-@theme inline {
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
-  --color-rule: var(--rule);
-  --color-rule-strong: var(--rule-strong);
-  --color-signal: var(--signal);
-  --color-on-ink: var(--on-ink);
-
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
-
-  --text-display: clamp(3.25rem, 1.2rem + 8.4vw, 10rem);
-  --text-display--line-height: 0.9;
-  --text-title: clamp(1.85rem, 1.2rem + 2.5vw, 3.5rem);
-  --text-title--line-height: 1.06;
-  --text-statement: clamp(1.4rem, 0.95rem + 1.9vw, 2.65rem);
-  --text-statement--line-height: 1.18;
-  --text-case: clamp(2.75rem, 1rem + 7vw, 8rem);
-  --text-case--line-height: 0.92;
-
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+* {
+  box-sizing: border-box;
 }
-
-/* ───────────────────────── Base ───────────────────────── */
-@layer base {
-  html {
-    -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-    scroll-padding-top: 5.5rem;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  ::selection {
-    background: var(--signal);
-    color: var(--on-ink);
-  }
-  :focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: 3px;
-    border-radius: 1px;
-  }
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-  p,
-  li,
-  dd {
-    text-wrap: pretty;
-  }
-  em {
-    font-style: italic;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
-
-/* ───────────────────────── Layout ───────────────────────── */
-@utility shell {
-  width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 3rem);
-}
-
-/* Small supporting text: dates, categories, captions. */
-@utility label {
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--ink-3);
-}
-
-/* Text link with a quiet underline that turns signal on hover. */
-@utility link {
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  text-decoration-color: var(--rule-strong);
-  transition:
-    text-decoration-color 0.2s,
-    color 0.2s;
-  &:hover {
-    text-decoration-color: var(--signal);
-    color: var(--ink);
-  }
-}
-
-/* Arrow that nudges in its direction when its parent link is hovered. */
-.nudge {
-  display: inline-block;
-  transition: transform 0.35s var(--ease-out-soft);
-}
-a:hover > .nudge,
-button:hover > .nudge {
-  transform: translate(var(--nx, 3px), var(--ny, 0));
-}
-.nudge[data-dir='down'] {
-  --nx: 0;
-  --ny: 3px;
-}
-.nudge[data-dir='up-right'] {
-  --nx: 2px;
-  --ny: -2px;
-}
-.nudge[data-dir='left'] {
-  --nx: -3px;
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  min-height: 3rem;
-  padding: 0.75rem 1.25rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  border: 1px solid var(--ink);
-  border-radius: 6px;
-  transition:
-    background-color 0.2s,
-    color 0.2s,
-    border-color 0.2s,
-    transform 0.1s;
-}
-.btn:active {
-  transform: translateY(1px);
-}
-.btn-solid {
-  background: var(--ink);
-  color: var(--on-ink);
-}
-.btn-solid:hover {
-  background: var(--signal);
-  border-color: var(--signal);
-}
-.btn-line {
-  color: var(--ink);
-}
-.btn-line:hover {
-  background: var(--ink);
-  color: var(--on-ink);
-}
-
-/* ───────────────────────── Motion ─────────────────────────
-   Content is visible by default; the reveal only applies once
-   JS has marked <html class="js">, and never with reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.8s var(--ease-out-soft),
-      transform 0.8s var(--ease-out-soft);
-    transition-delay: calc(var(--d, 0) * 90ms);
-  }
-  .js [data-reveal].is-in {
-    opacity: 1;
-    transform: none;
-  }
-
-  .page-enter {
-    animation: page-enter 0.55s var(--ease-out-soft) both;
-  }
-  @keyframes page-enter {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-  }
-
-  .signal-line {
-    transform-origin: left;
-    animation: draw 1.4s 0.25s var(--ease-out-soft) both;
-  }
-  @keyframes draw {
-    from {
-      transform: scaleX(0);
-    }
-  }
-}
-
-/* ───────────────────────── Pipeline diagram ─────────────────────────
-   An ordered list drawn as a flow: a rail with a node per stage.
-   Vertical by default; horizontal from 1024px when data-orient="auto".
-   A signal stroke draws along the rail when the figure scrolls into view. */
-.pipeline ol {
-  position: relative;
-  display: grid;
-  gap: 1.25rem;
+body {
   margin: 0;
-  padding: 0;
-  list-style: none;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.125rem/1.6 var(--font-schibsted), system-ui, sans-serif;
 }
-.pipeline ol::before,
-.pipeline ol::after {
-  content: '';
-  position: absolute;
-  left: 5px;
-  top: 0.5rem;
-  bottom: 0.5rem;
-  width: 1px;
-  background: var(--rule-strong);
+.page {
+  max-width: 43rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
 }
-.pipeline ol::after {
-  background: var(--signal);
-  transform-origin: top;
+main {
+  outline: none;
+  padding-bottom: 5rem;
 }
-.pipeline li {
-  position: relative;
-  padding-left: 1.75rem;
-}
-/* Node */
-.pipeline li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.3rem;
-  width: 11px;
-  height: 11px;
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper);
-  z-index: 1;
-  transition:
-    background-color 0.3s,
-    border-color 0.3s;
-  transition-delay: calc(var(--i) * 140ms + 150ms);
-}
-.pipeline li[data-kind='external']::before {
-  border-style: dashed;
-  border-color: var(--ink-3);
-  border-radius: 0;
-}
-.pipeline li[data-kind='output']::before {
-  background: var(--ink);
-}
-.pipeline .is-in li::before,
-.pipeline.is-in li::before {
-  border-color: var(--signal);
-}
-.pipeline.is-in li[data-kind='output']::before {
-  background: var(--signal);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .js .pipeline ol::after {
-    transform: scaleY(0);
-    transition: transform 1.2s var(--ease-out-soft) 0.1s;
-  }
-  .js .pipeline.is-in ol::after {
-    transform: scaleY(1);
-  }
-}
-.pipeline:not(.is-in) li::before {
-  transition-delay: 0s;
-}
-html:not(.js) .pipeline li::before {
-  border-color: var(--signal);
-}
-
-@media (min-width: 1024px) {
-  .pipeline[data-orient='auto'] ol {
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-  .pipeline[data-orient='auto'] ol::before,
-  .pipeline[data-orient='auto'] ol::after {
-    left: 0.5rem;
-    right: 0.5rem;
-    top: 5px;
-    bottom: auto;
-    width: auto;
-    height: 1px;
-  }
-  .pipeline[data-orient='auto'] ol::after {
-    transform-origin: left;
-  }
-  .pipeline[data-orient='auto'] li {
-    padding-left: 0;
-    padding-top: 1.75rem;
-  }
-  .pipeline[data-orient='auto'] li::before {
-    top: 0;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .js .pipeline[data-orient='auto'] ol::after {
-      transform: scaleX(0);
-    }
-    .js .pipeline[data-orient='auto'].is-in ol::after {
-      transform: scaleX(1);
-    }
-  }
-}
-
-/* Mobile menu */
-.menu-panel {
-  transition:
-    opacity 0.3s var(--ease-out-soft),
-    visibility 0.3s;
-}
-.menu-panel[data-open='false'] {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-  }
-}
-
-@media print {
-  header,
-  footer,
-  .no-print {
-    display: none !important;
-  }
-  body {
-    background: white;
-    color: black;
-  }
-}
-
-/* Stage text inside the pipeline */
-.pipeline .stage {
-  display: grid;
-  gap: 0.2rem;
-  align-content: start;
-}
-@media (min-width: 640px) {
-  .pipeline .stage {
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    column-gap: 1rem;
-  }
-  .pipeline .stage > :not(.stage-head) {
-    grid-column: 2;
-  }
-  .pipeline .stage-head {
-    grid-row: 1 / span 3;
-    padding-top: 0.05rem;
-  }
-}
-@media (min-width: 1024px) {
-  .pipeline[data-orient='auto'] .stage {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .pipeline[data-orient='auto'] .stage > :not(.stage-head) {
-    grid-column: 1;
-  }
-  .pipeline[data-orient='auto'] .stage-head {
-    grid-row: auto;
-    margin-bottom: 0.35rem;
-  }
-}
-
-/* Hero / case-study entrance: pure CSS so it starts with the first paint. */
-@media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 0.9s var(--ease-out-soft) both;
-    animation-delay: calc(var(--d, 0) * 80ms);
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-  }
-}
-.nudge[data-dir='up'] {
-  --nx: 0;
-  --ny: -3px;
-}
-
-/* Section divider aligned to the content edges, not the padded shell. */
-.rule-top {
-  position: relative;
-}
-.rule-top::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: clamp(1rem, 4vw, 3rem);
-  right: clamp(1rem, 4vw, 3rem);
-  height: 1px;
-  background: var(--rule);
-}
-
-/* ───────────────────────── Code excerpt ───────────────────────── */
-.code-line {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding-inline: 1rem 1.25rem;
-  border-left: 2px solid transparent;
-}
-[data-numbered] .code-line {
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  column-gap: 0.75rem;
-  padding-left: 0.5rem;
-}
-/* Long lines wrap and stay aligned to the code column instead of scrolling. */
-.code-text {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.code-line .ln {
-  text-align: right;
-  color: var(--ink-3);
-  opacity: 0.7;
-  user-select: none;
-}
-.code-line.is-hl {
-  border-left-color: var(--signal);
-  background: color-mix(in oklab, var(--signal) 9%, transparent);
-}
-.code-line.is-hl .ln {
-  color: var(--signal);
-  opacity: 1;
-}
-
-/* Pipeline drawn on mount (project explorer), instead of on scroll. */
-@media (prefers-reduced-motion: no-preference) {
-  .pipeline[data-play] ol::after {
-    animation: rail-y 0.9s var(--ease-out-soft) both;
-  }
-  .pipeline[data-play] li {
-    animation: stage-in 0.5s var(--ease-out-soft) both;
-    animation-delay: calc(var(--i) * 60ms);
-  }
-  @keyframes rail-y {
-    from {
-      transform: scaleY(0);
-    }
-  }
-  @keyframes stage-in {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-  }
-}
-
-.btn-lg {
-  min-height: 3.25rem;
-  padding-inline: 1.5rem;
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 1.25rem 2.5rem;
   font-size: 1rem;
 }
-
-/* ───────────────────────── Bank portals (hero) ─────────────────────────
-   One small form per bot. The fields fill in once, portal by portal. */
-.portals {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.5rem, 1.2vw, 0.875rem);
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
 }
-.portal {
-  display: grid;
-  gap: 9%;
-  aspect-ratio: 5 / 4;
-  align-content: center;
-  padding: 0 14%;
-  border: 1px solid var(--rule-strong);
-  border-radius: 6px;
-  background: var(--paper);
+a:visited {
+  color: var(--visited);
 }
-.portal i {
-  display: block;
-  position: relative;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--rule);
-  overflow: hidden;
+a:hover {
+  text-decoration-thickness: 2px;
 }
-.portal i::after {
-  content: '';
+.site-header a:visited {
+  color: var(--link);
+}
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.skip {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--ink-3);
+  left: -999px;
 }
-.portal i:nth-child(2) {
-  width: 72%;
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
 }
-.portal i:last-child {
-  width: 44%;
-  height: 9px;
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
 }
-.portal i:last-child::after {
-  background: var(--signal);
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.875rem;
+  letter-spacing: -0.015em;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .portal i::after {
-    transform-origin: left;
-    animation: fill-in 0.45s var(--ease-out-soft) both;
-    animation-delay: calc(500ms + var(--n) * 130ms + var(--f) * 170ms);
+h2 {
+  margin: 3rem 0 0.75rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+h3 {
+  margin: 1.75rem 0 0;
+  font-size: 1.125rem;
+}
+p {
+  margin: 0 0 1rem;
+}
+ul,
+ol {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+li {
+  margin-bottom: 0.4rem;
+}
+.when {
+  margin: 0 0 0.4rem;
+  color: var(--soft);
+  font-size: 1rem;
+}
+.links {
+  white-space: nowrap;
+}
+.intro img {
+  display: block;
+  margin-bottom: 1.25rem;
+  border-radius: 4px;
+}
+@media (min-width: 40rem) {
+  .intro img {
+    float: right;
+    margin: 0.35rem 0 1rem 1.75rem;
   }
-  @keyframes fill-in {
-    from {
-      transform: scaleX(0);
-    }
-  }
+}
+code {
+  font: 0.9em var(--font-plex-mono), ui-monospace, monospace;
+}
+.code {
+  margin: 0 0 1rem;
+}
+.code pre {
+  margin: 0;
+  padding: 0.9rem 0;
+  overflow-x: auto;
+  background: var(--code);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.code pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font-size: 1em;
+}
+.code span {
+  display: block;
+  padding-inline: 0.9rem;
+}
+.code .hl {
+  background: var(--mark);
+}
+.code i {
+  display: inline-block;
+  width: 2.25rem;
+  color: var(--soft);
+  font-style: normal;
+  user-select: none;
+}
+.code figcaption {
+  margin-top: 0.5rem;
+  color: var(--soft);
+  font-size: 1rem;
 }

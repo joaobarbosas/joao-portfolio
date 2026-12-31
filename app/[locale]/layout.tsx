@@ -3,8 +3,6 @@ import { notFound } from 'next/navigation';
 import localFont from 'next/font/local';
 import '../globals.css';
 import { SiteHeader } from '@/components/site-header';
-import { SiteFooter } from '@/components/site-footer';
-import { RevealObserver } from '@/components/reveal-observer';
 import { htmlLang, isLocale, locales, ogLocale } from '@/lib/i18n';
 import { ui } from '@/lib/content/ui';
 import { site, siteUrl } from '@/lib/site';
@@ -19,8 +17,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f9f8' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c1513' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#161616' },
   ],
 };
 
@@ -30,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = ui[locale];
   return {
     metadataBase: new URL(siteUrl()),
-    title: { default: t.meta.title, template: `%s — ${site.name}` },
+    title: { default: t.meta.title, template: `%s, ${site.name}` },
     description: t.meta.description,
     applicationName: site.name,
     authors: [{ name: site.name, url: site.github }],
@@ -56,24 +54,15 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = ui[locale];
 
   return (
-    <html lang={htmlLang[locale]} data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Enables reveal-on-scroll only when JS runs, so content is never hidden without it. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
-      <body id="top">
-        <a
-          href="#main"
-          className="label fixed top-2 left-2 z-50 -translate-y-20 bg-ink px-4 py-3 text-on-ink! transition-transform focus:translate-y-0"
-        >
+    <html lang={htmlLang[locale]} className={`${sans.variable} ${mono.variable}`}>
+      <body>
+        <a href="#main" className="skip">
           {t.skip}
         </a>
-        <SiteHeader locale={locale} labels={{ nav: t.nav, menu: t.menu, language: t.language }} name={site.name} />
-        <main id="main" tabIndex={-1} className="outline-none">
+        <SiteHeader locale={locale} name={site.name} />
+        <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <SiteFooter built={t.footer.built} top={t.footer.top} />
-        <RevealObserver />
       </body>
     </html>
   );
