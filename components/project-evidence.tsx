@@ -79,3 +79,40 @@ export function OwnershipFix({ locale }: { locale: Locale }) {
     </figure>
   );
 }
+
+const change = {
+  en: {
+    caption: 'How the assistant changes your data.',
+    steps: [
+      ['Proposal', 'The assistant can only propose. The proposal expires in 24 hours.'],
+      ['Review', 'The user confirms, edits or rejects the exact version they read.'],
+      ['Execution', 'The change runs only once, in a single transaction. If the data has changed since, it goes back to review.'],
+    ],
+  },
+  pt: {
+    caption: 'Como o assistente altera os seus dados.',
+    steps: [
+      ['Proposta', 'O assistente só pode propor. A proposta vence em 24 horas.'],
+      ['Revisão', 'O usuário confirma, edita ou recusa exatamente a versão que leu.'],
+      ['Execução', 'A mudança ocorre uma única vez, em uma só transação. Se os dados mudaram nesse meio-tempo, ela volta para a revisão.'],
+    ],
+  },
+};
+
+/** Freedom AI: the rules in ActionService.java, which keep the person in control of every change. */
+export function ApprovalSteps({ locale }: { locale: Locale }) {
+  const t = change[locale];
+  return (
+    <figure className="evidence steps">
+      <figcaption>{t.caption}</figcaption>
+      <ol role="list">
+        {t.steps.map(([name, rule]) => (
+          <li key={name}>
+            <strong>{name}</strong>
+            <span>{rule}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}

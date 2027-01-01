@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import type { ReactNode } from 'react';
 import { AutomationDemo } from '@/components/automation-demo';
 import { BridgeDrawing } from '@/components/bridge-svg';
 import { Icon } from '@/components/icon';
-import { OwnershipFix, RateCases } from '@/components/project-evidence';
+import { ApprovalSteps, OwnershipFix, RateCases } from '@/components/project-evidence';
 import { Scene } from '@/components/scene';
 import { Tabs } from '@/components/tabs';
 import { LanguageLink } from '@/components/site-header';
@@ -21,7 +22,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   const t = home[locale];
   const cv = getResume(locale);
-  const [featured, ...others] = t.projects.items;
+  const [freedom, yourHome, ...others] = t.projects.items;
 
   const personLd = {
     '@context': 'https://schema.org',
@@ -147,39 +148,38 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         <section>
           <h2>{t.projects.title}</h2>
-          <article className="featured">
-            <div className="featured-text">
-              <div className="body-text">
-                <h3>{featured.name}</h3>
-                <p>{featured.text}</p>
-                <Stack label={t.experience.stack} items={featured.stack} />
-                <ProjectLinks project={featured} locale={locale} />
-              </div>
-              <div className="body-text">
-                <ul role="list">
-                  {featured.bullets?.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div className="shots">
+          <Featured project={freedom} locale={locale}>
+            <figure>
               <Image
-                src="/img/your-home-inicio.webp"
-                alt={t.projects.shots[0]}
-                width={1389}
-                height={776}
+                src="/img/freedom-ai-inicio.webp"
+                alt={t.projects.freedomShot}
+                width={1429}
+                height={843}
                 sizes="(max-width: 60rem) 92vw, 690px"
               />
-              <Image
-                src="/img/your-home-busca.webp"
-                alt={t.projects.shots[1]}
-                width={1198}
-                height={748}
-                sizes="(max-width: 60rem) 92vw, 640px"
-              />
-            </div>
-          </article>
+              <figcaption className="credit">
+                {t.projects.photo} <a href="https://commons.wikimedia.org/wiki/File:Praia_da_Marinha-Algarve-Portugal.jpg">Tobi 87</a>,{' '}
+                <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+              </figcaption>
+            </figure>
+            <ApprovalSteps locale={locale} />
+          </Featured>
+          <Featured project={yourHome} locale={locale}>
+            <Image
+              src="/img/your-home-inicio.webp"
+              alt={t.projects.shots[0]}
+              width={1389}
+              height={776}
+              sizes="(max-width: 60rem) 92vw, 690px"
+            />
+            <Image
+              src="/img/your-home-busca.webp"
+              alt={t.projects.shots[1]}
+              width={1198}
+              height={748}
+              sizes="(max-width: 60rem) 92vw, 640px"
+            />
+          </Featured>
           <div className="pair">
             {others.map((p) => {
               const Evidence = p.evidence && evidence[p.evidence];
@@ -221,6 +221,30 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <BridgeDrawing className="iron" />
       </footer>
     </>
+  );
+}
+
+/** A main project: what it is and what it does, then its screens or evidence. */
+function Featured({ project, locale, children }: { project: Project; locale: Locale; children: ReactNode }) {
+  return (
+    <article className="featured">
+      <div className="featured-text">
+        <div className="body-text">
+          <h3>{project.name}</h3>
+          <p>{project.text}</p>
+          <Stack label={home[locale].experience.stack} items={project.stack} />
+          {project.links.length > 0 && <ProjectLinks project={project} locale={locale} />}
+        </div>
+        <div className="body-text">
+          <ul role="list">
+            {project.bullets?.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="shots">{children}</div>
+    </article>
   );
 }
 

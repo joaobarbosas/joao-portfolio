@@ -20,7 +20,7 @@ type Home = {
   next: { experience: string; projects: string; skills: string };
   resume: string;
   experience: { title: string; stack: string; done: string; jobs: Job[] };
-  projects: { title: string; shots: [string, string]; items: Project[] };
+  projects: { title: string; freedomShot: string; photo: string; shots: [string, string]; items: Project[] };
   skills: { title: string; technical: string; rows: [string, string][]; personal: string; traits: [string, string][] };
   education: { title: string; rows: [string, string][] };
   contact: { title: string; email: string };
@@ -135,11 +135,25 @@ export const home: Localized<Home> = {
     },
     projects: {
       title: 'Projects',
+      photo: 'Screen photo:',
+      freedomShot: 'Freedom AI homepage in Portuguese, over a photo of Praia da Marinha, in Portugal',
       shots: [
         'Your Home homepage, with the property search over a photo of the Hercílio Luz bridge',
         'Search results with filters and rental listings',
       ],
       items: [
+        {
+          name: 'Freedom AI',
+          text: 'A personal planning assistant powered by artificial intelligence, for people who want to work remotely, travel or live abroad. It is my own project, in development, with private source code.',
+          bullets: [
+            'Java 21 and Spring Boot back end, organized by domain, with JWT authentication and data isolated per user.',
+            'Automatic selection between AI models, with quota control and fallback to another model when one fails.',
+            'An assistant that uses tools to run calculations, read finances and track goals, with streamed answers.',
+            'More than 1,800 automated back-end tests, run by GitHub Actions.',
+          ],
+          stack: 'Java 21, Spring Boot, Spring Security, PostgreSQL, Flyway, Next.js, TypeScript, Docker',
+          links: [],
+        },
         {
           name: 'Your Home',
           text: 'A rental platform for Florianópolis, in production, with leases already closed through it. I co-own the business and develop all of the software.',
@@ -180,15 +194,18 @@ export const home: Localized<Home> = {
       title: 'Skills',
       technical: 'Technical',
       rows: [
-        ['Back end', 'Java, Spring Boot, C#, .NET, Node.js, Python, REST APIs, webhooks and asynchronous queues'],
+        [
+          'Back end',
+          'Java, Spring Boot, Spring Security, Spring Data JPA, C#, .NET, Node.js, Python, REST APIs, webhooks and asynchronous queues',
+        ],
         ['Front end', 'React, Next.js and TypeScript'],
         ['Databases', 'PostgreSQL, MySQL, SQL Server and Oracle SQL'],
-        ['Automation and testing', 'Playwright, Selenium, Postman, functional and regression testing'],
+        ['Automation and testing', 'JUnit, Playwright, Selenium, Postman, functional and regression testing'],
         [
           'Infrastructure',
           'Docker, AWS (EC2, S3, IAM), GitHub Actions, CI/CD, Git, server configuration through SSH and SSL/TLS certificates',
         ],
-        ['AI-assisted development', 'Claude Code and Codex'],
+        ['Artificial intelligence', 'Language model integration through APIs, with tool use; Claude Code and Codex in development'],
       ],
       personal: 'Personal',
       traits: [
@@ -324,11 +341,25 @@ export const home: Localized<Home> = {
     },
     projects: {
       title: 'Projetos',
+      photo: 'Foto da tela:',
+      freedomShot: 'Página inicial do Freedom AI, sobre uma foto da Praia da Marinha, em Portugal',
       shots: [
         'Página inicial da Your Home, com a busca de imóveis sobre uma foto da Ponte Hercílio Luz',
         'Resultados da busca, com filtros e imóveis para alugar',
       ],
       items: [
+        {
+          name: 'Freedom AI',
+          text: 'Assistente de planejamento pessoal com inteligência artificial, para quem quer trabalhar remotamente, viajar ou morar fora. É um projeto próprio, em desenvolvimento, com código privado.',
+          bullets: [
+            'Back-end em Java 21 e Spring Boot, organizado por domínio, com autenticação JWT e dados isolados por usuário.',
+            'Seleção automática entre modelos de IA, com controle de cotas e troca de modelo quando um deles falha.',
+            'Assistente que usa ferramentas para fazer cálculos, consultar finanças e acompanhar objetivos, com resposta em tempo real.',
+            'Mais de 1.800 testes automatizados no back-end, executados pelo GitHub Actions.',
+          ],
+          stack: 'Java 21, Spring Boot, Spring Security, PostgreSQL, Flyway, Next.js, TypeScript, Docker',
+          links: [],
+        },
         {
           name: 'Your Home',
           text: 'Plataforma de aluguel de imóveis em Florianópolis, em produção e com contratos já fechados. Sou sócio do negócio e desenvolvo todo o software.',
@@ -369,15 +400,21 @@ export const home: Localized<Home> = {
       title: 'Competências',
       technical: 'Técnicas',
       rows: [
-        ['Back-end', 'Java, Spring Boot, C#, .NET, Node.js, Python, APIs REST, webhooks e filas assíncronas'],
+        [
+          'Back-end',
+          'Java, Spring Boot, Spring Security, Spring Data JPA, C#, .NET, Node.js, Python, APIs REST, webhooks e filas assíncronas',
+        ],
         ['Front-end', 'React, Next.js e TypeScript'],
         ['Bancos de dados', 'PostgreSQL, MySQL, SQL Server e Oracle SQL'],
-        ['Automação e testes', 'Playwright, Selenium, Postman, testes funcionais e regressivos'],
+        ['Automação e testes', 'JUnit, Playwright, Selenium, Postman, testes funcionais e regressivos'],
         [
           'Infraestrutura',
           'Docker, AWS (EC2, S3, IAM), GitHub Actions, CI/CD, Git, configuração de servidores por SSH e certificados SSL/TLS',
         ],
-        ['Desenvolvimento com IA', 'Claude Code e Codex'],
+        [
+          'Inteligência artificial',
+          'Integração de modelos de linguagem por API, com uso de ferramentas; Claude Code e Codex no desenvolvimento',
+        ],
       ],
       personal: 'Comportamentais',
       traits: [
