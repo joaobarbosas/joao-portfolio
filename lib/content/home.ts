@@ -36,7 +36,7 @@ export const home: Localized<Home> = {
     nav: { about: 'About', experience: 'Experience', projects: 'Projects', skills: 'Skills' },
     role: 'Full Stack Developer, focused on Java and Spring Boot',
     proof:
-      'I automated credit operations at more than 15 banks, I work on a healthcare marketplace, and I co-own a rental platform in production.',
+      'I automated loan applications at more than 15 banks, cutting the time for each from 10 to 15 minutes to about\u00a02. Today I work on a healthcare marketplace and co-own a rental platform.',
     place: 'Florianópolis, Brazil (UTC-3)',
     about: {
       title: 'About me',
@@ -88,8 +88,8 @@ export const home: Localized<Home> = {
             'The company sells payroll loans through several partner banks, and the team had to enter the same data by hand in a different system for each bank. I was responsible for automating that work.',
           bullets: [
             [
-              'More than 15 bots, all built by me',
-              'I developed one bot for each partner bank with C#, Selenium and Playwright, averaging 2 minutes per run.',
+              'From 10 to 15 minutes down to about 2',
+              'I built more than 15 bots on my own, one for each partner bank, with C#, Selenium and Playwright. By hand, each application took 10 to 15 minutes, depending on the bank.',
             ],
             [
               'The process covered end to end',
@@ -243,7 +243,7 @@ export const home: Localized<Home> = {
     nav: { about: 'Sobre', experience: 'Experiência', projects: 'Projetos', skills: 'Competências' },
     role: 'Desenvolvedor Full Stack, com foco em Java e Spring Boot',
     proof:
-      'Automatizei operações de crédito em mais de 15 bancos, atuo em um marketplace de saúde e sou sócio de uma plataforma de aluguel em produção.',
+      'Automatizei propostas de crédito em mais de 15 bancos, reduzindo o tempo de cada uma de 10 a 15 minutos para cerca\u00a0de\u00a02. Hoje, atuo em um marketplace de saúde e sou sócio de uma plataforma de aluguel.',
     place: 'Florianópolis, Brasil (UTC-3)',
     about: {
       title: 'Sobre mim',
@@ -295,8 +295,8 @@ export const home: Localized<Home> = {
             'A empresa comercializa crédito consignado por meio de diversos bancos parceiros, e a equipe precisava digitar os mesmos dados manualmente em um sistema diferente para cada banco. Fui o responsável por automatizar esse trabalho.',
           bullets: [
             [
-              'Mais de 15 robôs, todos desenvolvidos por mim',
-              'Criei um robô para cada banco parceiro, com C#, Selenium e Playwright e tempo médio de 2 minutos por execução.',
+              'De 10 a 15 minutos para cerca de 2',
+              'Desenvolvi sozinho mais de 15 robôs, um para cada banco parceiro, com C#, Selenium e Playwright. Feita à mão, cada proposta levava de 10 a 15 minutos, dependendo do banco.',
             ],
             [
               'Processo automatizado de ponta a ponta',
