@@ -124,7 +124,7 @@ export const home: Localized<Home> = {
           bullets: [
             [
               'Support for government agencies',
-              'I helped government agencies configure their digital certificates. The company’s clients include Brazil’s Office of the Attorney General (AGU), the Superior Electoral Court (TSE) and Prodam, the technology company of the City of São Paulo.',
+              'I helped government agencies, including the Office of the President of Brazil, configure their digital certificates. The company’s clients also include Brazil’s Office of the Attorney General (AGU), the Superior Electoral Court (TSE) and Prodam, the technology company of the City of São Paulo.',
             ],
             ['Test automation', 'I ran functional and regression tests and automated the platform’s critical scenarios.'],
             ['Faster diagnosis', 'I documented recurring errors, which made it easier for both teams to identify the cause of a problem.'],
@@ -307,7 +307,7 @@ export const home: Localized<Home> = {
           bullets: [
             [
               'Atendimento a órgãos públicos',
-              'Dei suporte a órgãos públicos na configuração dos certificados digitais. Entre os clientes da empresa estão a Advocacia-Geral da União (AGU), o Tribunal Superior Eleitoral (TSE) e a Prodam, empresa de tecnologia da Prefeitura de São Paulo.',
+              'Dei suporte a órgãos públicos, incluindo a Presidência da República, na configuração dos certificados digitais. Entre os clientes da empresa também estão a Advocacia-Geral da União (AGU), o Tribunal Superior Eleitoral (TSE) e a Prodam, empresa de tecnologia da Prefeitura de São Paulo.',
             ],
             ['Automação de testes', 'Executei testes funcionais e regressivos e automatizei os cenários críticos da plataforma.'],
             [
