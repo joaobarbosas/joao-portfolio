@@ -123,13 +123,13 @@ export const home: Localized<Home> = {
             'The company issues digital certificates and serves government agencies through public tenders. I was responsible for testing the platform and worked as the technical link between clients, support and engineering.',
           bullets: [
             [
-              'Support for government agencies',
-              'I helped government agencies, including the Office of the President of Brazil, configure their digital certificates. The company’s clients also include Brazil’s Office of the Attorney General (AGU), the Superior Electoral Court (TSE) and Prodam, the technology company of the City of São Paulo.',
+              'Infrastructure and government agencies',
+              'I configured digital certificates on servers through SSH and AWS, including for government agencies such as the Office of the President of Brazil. The company’s clients also include Brazil’s Office of the Attorney General (AGU), the Superior Electoral Court (TSE) and Prodam, the technology company of the City of São Paulo.',
             ],
             ['Test automation', 'I ran functional and regression tests and automated the platform’s critical scenarios.'],
             ['Faster diagnosis', 'I documented recurring errors, which made it easier for both teams to identify the cause of a problem.'],
           ],
-          stack: 'Playwright, Selenium, Postman',
+          stack: 'AWS, SSH, SSL/TLS, Playwright, Selenium, Postman',
         },
       ],
     },
@@ -184,7 +184,10 @@ export const home: Localized<Home> = {
         ['Front end', 'React, Next.js and TypeScript'],
         ['Databases', 'PostgreSQL, MySQL, SQL Server and Oracle SQL'],
         ['Automation and testing', 'Playwright, Selenium, Postman, functional and regression testing'],
-        ['Infrastructure', 'Docker, AWS (EC2, S3, IAM), GitHub Actions, CI/CD, Git, SSL/TLS certificates and basic Terraform'],
+        [
+          'Infrastructure',
+          'Docker, AWS (EC2, S3, IAM), GitHub Actions, CI/CD, Git, server configuration through SSH and SSL/TLS certificates',
+        ],
         ['AI-assisted development', 'Claude Code and Codex'],
       ],
       personal: 'Personal',
@@ -306,8 +309,8 @@ export const home: Localized<Home> = {
             'A empresa emite certificados digitais e atende órgãos públicos por meio de licitações. Fui responsável pelos testes da plataforma e atuei como ligação técnica entre os clientes, o suporte e a engenharia.',
           bullets: [
             [
-              'Atendimento a órgãos públicos',
-              'Dei suporte a órgãos públicos, incluindo a Presidência da República, na configuração dos certificados digitais. Entre os clientes da empresa também estão a Advocacia-Geral da União (AGU), o Tribunal Superior Eleitoral (TSE) e a Prodam, empresa de tecnologia da Prefeitura de São Paulo.',
+              'Infraestrutura e órgãos públicos',
+              'Configurei certificados digitais em servidores, com acesso por SSH e pela AWS, inclusive para órgãos públicos como a Presidência da República. Entre os clientes da empresa também estão a Advocacia-Geral da União (AGU), o Tribunal Superior Eleitoral (TSE) e a Prodam, empresa de tecnologia da Prefeitura de São Paulo.',
             ],
             ['Automação de testes', 'Executei testes funcionais e regressivos e automatizei os cenários críticos da plataforma.'],
             [
@@ -315,7 +318,7 @@ export const home: Localized<Home> = {
               'Documentei os erros recorrentes, o que facilitou para os dois times identificar a causa de cada problema.',
             ],
           ],
-          stack: 'Playwright, Selenium, Postman',
+          stack: 'AWS, SSH, SSL/TLS, Playwright, Selenium, Postman',
         },
       ],
     },
@@ -370,7 +373,10 @@ export const home: Localized<Home> = {
         ['Front-end', 'React, Next.js e TypeScript'],
         ['Bancos de dados', 'PostgreSQL, MySQL, SQL Server e Oracle SQL'],
         ['Automação e testes', 'Playwright, Selenium, Postman, testes funcionais e regressivos'],
-        ['Infraestrutura', 'Docker, AWS (EC2, S3, IAM), GitHub Actions, CI/CD, Git, certificados SSL/TLS e noções de Terraform'],
+        [
+          'Infraestrutura',
+          'Docker, AWS (EC2, S3, IAM), GitHub Actions, CI/CD, Git, configuração de servidores por SSH e certificados SSL/TLS',
+        ],
         ['Desenvolvimento com IA', 'Claude Code e Codex'],
       ],
       personal: 'Comportamentais',
