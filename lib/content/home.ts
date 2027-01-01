@@ -15,6 +15,7 @@ type Home = {
   navLabel: string;
   nav: { about: string; experience: string; projects: string; skills: string };
   role: string;
+  proof: string;
   place: string;
   about: { title: string; text: string[]; path: string };
   next: { experience: string; projects: string; skills: string };
@@ -34,6 +35,8 @@ export const home: Localized<Home> = {
     navLabel: 'Sections',
     nav: { about: 'About', experience: 'Experience', projects: 'Projects', skills: 'Skills' },
     role: 'Full Stack Developer, focused on Java and Spring Boot',
+    proof:
+      'I automated credit operations at more than 15 banks, I work on a healthcare marketplace, and I co-own a rental platform in production.',
     place: 'Florianópolis, Brazil (UTC-3)',
     about: {
       title: 'About me',
@@ -239,6 +242,8 @@ export const home: Localized<Home> = {
     navLabel: 'Seções',
     nav: { about: 'Sobre', experience: 'Experiência', projects: 'Projetos', skills: 'Competências' },
     role: 'Desenvolvedor Full Stack, com foco em Java e Spring Boot',
+    proof:
+      'Automatizei operações de crédito em mais de 15 bancos, atuo em um marketplace de saúde e sou sócio de uma plataforma de aluguel em produção.',
     place: 'Florianópolis, Brasil (UTC-3)',
     about: {
       title: 'Sobre mim',

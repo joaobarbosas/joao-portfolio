@@ -63,6 +63,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div>
             <h1>{site.name}</h1>
             <p className="role">{t.role}</p>
+            <p className="proof">{t.proof}</p>
             <p className="place">{t.place}</p>
           </div>
           <ul className="actions" role="list">
