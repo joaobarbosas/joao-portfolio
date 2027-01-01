@@ -7,9 +7,9 @@ import type { Localized } from '../i18n';
 export const ui = {
   en: {
     meta: {
-      title: 'João Pedro Sanches, Full Stack Developer (Java, Spring Boot, React)',
+      title: 'João Pedro Sanches, Java Software Engineer (Spring Boot, React)',
       description:
-        'Full stack developer in Florianópolis, Brazil. Java and Spring Boot, C#/.NET, React and Next.js. Experience in healthcare, payroll lending, instant payments and process automation.',
+        'Java software engineer in Florianópolis, Brazil. Spring Boot, C#/.NET, React and Next.js. Experience in healthcare, payroll lending, instant payments and process automation.',
     },
     skip: 'Skip to content',
     project: {
@@ -34,9 +34,9 @@ export const ui = {
   },
   pt: {
     meta: {
-      title: 'João Pedro Sanches, Desenvolvedor Full Stack (Java, Spring Boot, React)',
+      title: 'João Pedro Sanches, Desenvolvedor Java (Spring Boot, React)',
       description:
-        'Desenvolvedor full stack em Florianópolis. Java e Spring Boot, C#/.NET, React e Next.js. Experiência em saúde, crédito consignado, pagamentos instantâneos e automação de processos.',
+        'Desenvolvedor Java em Florianópolis. Spring Boot, C#/.NET, React e Next.js. Experiência em saúde, crédito consignado, pagamentos instantâneos e automação de processos.',
     },
     skip: 'Pular para o conteúdo',
     project: {

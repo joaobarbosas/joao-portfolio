@@ -34,16 +34,16 @@ export const home: Localized<Home> = {
   en: {
     navLabel: 'Sections',
     nav: { about: 'About', experience: 'Experience', projects: 'Projects', skills: 'Skills' },
-    role: 'Full Stack Developer, focused on Java and Spring Boot',
+    role: 'Java Software Engineer, with Spring Boot and full stack experience',
     proof:
-      'I automated loan applications at more than 15 banks, cutting the time for each from 10 to 15 minutes to about\u00a02. Today I work on a healthcare marketplace and co-own a rental platform.',
+      'I automated loan applications at more than 15 banks, cutting the time for each from 10 to 15 minutes to about\u00a02. Today I build the supplier onboarding of a healthcare marketplace.',
     place: 'Florianópolis, Brazil (UTC-3)',
     about: {
       title: 'About me',
       text: [
-        'I am a full stack developer focused on Java back ends, and I work on systems where a mistake directly affects the business, such as credit, payments, healthcare and the public sector.',
+        'I am a Java software engineer with full stack experience, and I work on systems where a mistake directly affects the business, such as credit, payments, healthcare and the public sector.',
         'I started my career in software quality, testing what other people built, and that is where I learned to think about what can go wrong before writing the first line of code. Four months later I moved into development and, since then, I have taken on larger and larger responsibilities: first payment integrations, then the automation of the work done in more than 15 banks and, today, the supplier onboarding of a healthcare marketplace.',
-        'Alongside that, I am a partner in a property rental platform, which also taught me to see software from the side of those who depend on it to sell and to serve customers. That is why I try to understand the business as well as I understand the code. I am also completing a degree in Information Systems at UNISUL.',
+        'In my own projects, I developed a rental platform that is now in production and a personal assistant with artificial intelligence, in Java, still in development. In them I take care of the whole software, from the database to the deployment, and that is why I try to understand the business as well as I understand the code. I am also completing a degree in Information Systems at UNISUL.',
       ],
       path: 'Career',
     },
@@ -159,12 +159,12 @@ export const home: Localized<Home> = {
         },
         {
           name: 'Your Home',
-          text: 'A rental platform for Florianópolis, in production, with leases already closed through it. I co-own the business and develop all of the software.',
+          text: 'A rental platform for Florianópolis, in production, with leases already closed through it. I am responsible for all of the software, from development to deployment.',
           bullets: [
             'Listing website with search by neighborhood, price and number of bedrooms.',
             'An internal CRM that tracks each inquiry from first contact to closed lease.',
             'Rent calculator based on FipeZap market data.',
-            'Infrastructure, deployment, transactional email and uptime monitoring.',
+            'Cloud infrastructure, deployment, transactional email and uptime monitoring.',
           ],
           stack: 'C#, ASP.NET Core, React, PostgreSQL, Docker',
           links: [{ label: 'Visit the website', href: 'https://yourhomedigital.com.br' }],
@@ -241,16 +241,16 @@ export const home: Localized<Home> = {
   pt: {
     navLabel: 'Seções',
     nav: { about: 'Sobre', experience: 'Experiência', projects: 'Projetos', skills: 'Competências' },
-    role: 'Desenvolvedor Full Stack, com foco em Java e Spring Boot',
+    role: 'Desenvolvedor Java, com Spring Boot e experiência full stack',
     proof:
-      'Automatizei propostas de crédito em mais de 15 bancos, reduzindo o tempo de cada uma de 10 a 15 minutos para cerca\u00a0de\u00a02. Hoje, atuo em um marketplace de saúde e sou sócio de uma plataforma de aluguel.',
+      'Automatizei propostas de crédito em mais de 15 bancos, reduzindo o tempo de cada uma de 10 a 15 minutos para cerca\u00a0de\u00a02. Hoje, desenvolvo o cadastro de fornecedores de um marketplace de saúde.',
     place: 'Florianópolis, Brasil (UTC-3)',
     about: {
       title: 'Sobre mim',
       text: [
-        'Sou desenvolvedor full stack, com foco em back-end Java, e trabalho com sistemas em que um erro afeta diretamente o negócio, como crédito, pagamentos, saúde e setor público.',
+        'Sou desenvolvedor Java, com experiência full stack, e trabalho com sistemas em que um erro afeta diretamente o negócio, como crédito, pagamentos, saúde e setor público.',
         'Comecei a carreira em qualidade de software, testando o que outras pessoas desenvolviam, e foi assim que aprendi a pensar no que pode dar errado antes de escrever a primeira linha de código. Quatro meses depois, passei para o desenvolvimento e, desde então, venho assumindo responsabilidades cada vez maiores: primeiro, integrações de pagamento; depois, a automação do trabalho realizado em mais de 15 bancos; e, hoje, o cadastro de fornecedores de um marketplace de saúde.',
-        'Paralelamente, sou sócio de uma plataforma de aluguel de imóveis, experiência que também me ensinou a enxergar o software pelo lado de quem depende dele para vender e atender clientes. Por isso, procuro entender o negócio tão bem quanto entendo o código. Além disso, estou concluindo a graduação em Sistemas de Informação na UNISUL.',
+        'Em projetos próprios, desenvolvi uma plataforma de aluguel, hoje em produção, e um assistente pessoal com inteligência artificial, em Java, ainda em desenvolvimento. Neles, cuido do software inteiro, do banco de dados à implantação, e por isso procuro entender o negócio tão bem quanto entendo o código. Além disso, estou concluindo a graduação em Sistemas de Informação na UNISUL.',
       ],
       path: 'Trajetória',
     },
@@ -367,12 +367,12 @@ export const home: Localized<Home> = {
         },
         {
           name: 'Your Home',
-          text: 'Plataforma de aluguel de imóveis em Florianópolis, em produção e com contratos já fechados. Sou sócio do negócio e desenvolvo todo o software.',
+          text: 'Plataforma de aluguel de imóveis em Florianópolis, em produção e com contratos já fechados. Sou responsável por todo o software, do desenvolvimento à implantação.',
           bullets: [
             'Site de imóveis com busca por bairro, valor e número de quartos.',
             'CRM interno, que cobre o processo do primeiro contato até o aluguel fechado.',
             'Calculadora de aluguel com dados de mercado da FipeZap.',
-            'Infraestrutura, deploy, e-mail transacional e monitoramento de disponibilidade.',
+            'Infraestrutura em nuvem, deploy, e-mail transacional e monitoramento de disponibilidade.',
           ],
           stack: 'C#, ASP.NET Core, React, PostgreSQL, Docker',
           links: [{ label: 'Visitar o site', href: 'https://yourhomedigital.com.br' }],

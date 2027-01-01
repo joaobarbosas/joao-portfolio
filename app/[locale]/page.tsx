@@ -28,7 +28,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: site.name,
-    jobTitle: 'Full Stack Developer',
+    jobTitle: 'Java Software Engineer',
     description: ui[locale].meta.description,
     url: `${siteUrl()}/${locale}`,
     image: `${siteUrl()}${site.photo}`,
