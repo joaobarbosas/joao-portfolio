@@ -6,6 +6,8 @@ Bilingual (English / Brazilian Portuguese) portfolio built with **Next.js 16, Re
 
 The page opens with the Hercílio Luz bridge, in Florianópolis, where João lives. A day passes over it every 140 seconds. The geometry lives in `lib/bridge-drawing.ts` and the light in `app/styles/scene.css`; only opacity and transform are animated, the scene stops off screen, it has a pause button and it stays still with reduced motion.
 
+The homepage has four tabs (`components/tabs.tsx`): About, Experience, Projects and Skills. Each has its own address, such as `/pt#projects`. Without JavaScript, all of them are shown.
+
 The rest is text: dates in the margin, one column to read, and one piece of real evidence for each project (screens of Your Home, parser test cases, the query that was fixed). Facility has a short simulation with fictional data (`components/automation-demo.tsx`).
 
 ## Run locally

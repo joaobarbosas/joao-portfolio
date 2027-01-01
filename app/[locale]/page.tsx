@@ -6,6 +6,7 @@ import { BridgeDrawing } from '@/components/bridge-svg';
 import { Icon } from '@/components/icon';
 import { OwnershipFix, RateCases } from '@/components/project-evidence';
 import { Scene } from '@/components/scene';
+import { Tabs } from '@/components/tabs';
 import { LanguageLink } from '@/components/site-header';
 import { home, type Project } from '@/lib/content/home';
 import { ui } from '@/lib/content/ui';
@@ -39,15 +40,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
+      <noscript>
+        <style>{'[role=tabpanel][hidden]{display:block!important}'}</style>
+      </noscript>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
 
       <div className="hero">
         <div className="wrap hero-bar">
-          <nav aria-label={t.navLabel}>
-            <a href="#experience">{t.nav.experience}</a>
-            <a href="#projects">{t.nav.projects}</a>
-            <a href="#contact">{t.nav.contact}</a>
-          </nav>
           <LanguageLink locale={locale} />
         </div>
         <div className="wrap hero-main">
@@ -93,14 +92,34 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Scene locale={locale} />
       </div>
 
-      <div className="wrap">
-        <div className="summary" id="content" tabIndex={-1}>
-          {t.summary.map((p) => (
+      <Tabs
+        label={t.navLabel}
+        tabs={[
+          { id: 'about', label: t.nav.about },
+          { id: 'experience', label: t.nav.experience },
+          { id: 'projects', label: t.nav.projects },
+          { id: 'skills', label: t.nav.skills },
+        ]}
+      >
+        <section className="about">
+          <h2>{t.about.title}</h2>
+          {t.about.text.map((p) => (
             <p key={p}>{p}</p>
           ))}
-        </div>
+          <h3>{t.about.path}</h3>
+          <ol className="path" role="list">
+            {t.experience.jobs.map((j) => (
+              <li key={j.when}>
+                <strong>{j.company}</strong>
+                <span>{j.role}</span>
+                <small>{j.when}</small>
+              </li>
+            ))}
+          </ol>
+          <NextTab to="experience" label={t.next.experience} />
+        </section>
 
-        <section id="experience">
+        <section>
           <h2>{t.experience.title}</h2>
           {t.experience.jobs.map((j) => (
             <article key={j.when} className="job">
@@ -109,19 +128,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <h3>{j.company}</h3>
                 <p className="job-role">{j.role}</p>
                 <p>{j.about}</p>
-                <ul role="list">
-                  {j.bullets.map((b) => (
-                    <li key={b}>{b}</li>
+                <h4>{t.experience.done}</h4>
+                <dl className="done">
+                  {j.bullets.map(([what, how]) => (
+                    <div key={what}>
+                      <dt>{what}</dt>
+                      <dd>{how}</dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
               </div>
               <Stack label={t.experience.stack} items={j.stack} />
               {j.demo && <AutomationDemo locale={locale} />}
             </article>
           ))}
+          <NextTab to="projects" label={t.next.projects} />
         </section>
 
-        <section id="projects">
+        <section>
           <h2>{t.projects.title}</h2>
           <article className="featured">
             <div className="featured-text">
@@ -172,22 +196,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               );
             })}
           </div>
+          <NextTab to="skills" label={t.next.skills} />
         </section>
 
-        {[t.skills, t.education].map((block) => (
-          <section key={block.title} className="facts">
-            <h2>{block.title}</h2>
-            <dl>
-              {block.rows.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        ))}
+        <section>
+          <h2>{t.skills.title}</h2>
+          <SkillList title={t.skills.technical} rows={t.skills.rows} />
+          <SkillList title={t.skills.personal} rows={t.skills.traits} />
+          <SkillList title={t.education.title} rows={t.education.rows} />
+        </section>
+      </Tabs>
 
+      <div className="wrap">
         <section id="contact" className="facts">
           <h2>{t.contact.title}</h2>
           <div className="contact">
@@ -201,6 +221,31 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <BridgeDrawing className="iron" />
       </footer>
     </>
+  );
+}
+
+/** Opens the next section of the tabs. */
+function NextTab({ to, label }: { to: string; label: string }) {
+  return (
+    <a className="next-tab" href={`#${to}`}>
+      {label} <Icon name="right" />
+    </a>
+  );
+}
+
+function SkillList({ title, rows }: { title: string; rows: [string, string][] }) {
+  return (
+    <div className="facts">
+      <h3>{title}</h3>
+      <dl>
+        {rows.map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 

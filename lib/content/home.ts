@@ -1,7 +1,7 @@
 import type { Localized } from '../i18n';
 import { site } from '../site';
 
-type Job = { role: string; company: string; when: string; about: string; bullets: string[]; stack: string; demo?: boolean };
+type Job = { role: string; company: string; when: string; about: string; bullets: [string, string][]; stack: string; demo?: boolean };
 export type Project = {
   name: string;
   year?: string;
@@ -13,14 +13,15 @@ export type Project = {
 };
 type Home = {
   navLabel: string;
-  nav: { experience: string; projects: string; contact: string };
+  nav: { about: string; experience: string; projects: string; skills: string };
   role: string;
   place: string;
-  summary: string[];
+  about: { title: string; text: string[]; path: string };
+  next: { experience: string; projects: string; skills: string };
   resume: string;
-  experience: { title: string; stack: string; jobs: Job[] };
+  experience: { title: string; stack: string; done: string; jobs: Job[] };
   projects: { title: string; shots: [string, string]; items: Project[] };
-  skills: { title: string; rows: [string, string][] };
+  skills: { title: string; technical: string; rows: [string, string][]; personal: string; traits: [string, string][] };
   education: { title: string; rows: [string, string][] };
   contact: { title: string; email: string };
 };
@@ -31,30 +32,48 @@ const gh = (repo: string) => `${site.github}/${repo}`;
 export const home: Localized<Home> = {
   en: {
     navLabel: 'Sections',
-    nav: { experience: 'Experience', projects: 'Projects', contact: 'Contact' },
+    nav: { about: 'About', experience: 'Experience', projects: 'Projects', skills: 'Skills' },
     role: 'Full Stack Developer, focused on Java and Spring Boot',
     place: 'Florianópolis, Brazil (UTC-3)',
-    summary: [
-      'At Astro 7, I build Java and Spring Boot APIs and Next.js interfaces for supplier onboarding in a B2B healthcare marketplace.',
-      'Before that, I built more than 15 bots that automated work in the systems of a payroll loan company’s partner banks. I also co-own Your Home, a rental platform in Florianópolis, and develop all of its software. I started my career in quality assurance.',
-    ],
+    about: {
+      title: 'About me',
+      text: [
+        'I am a full stack developer focused on Java back ends, and I work on systems where a mistake directly affects the business, such as credit, payments and healthcare.',
+        'I started my career in software quality, testing what other people built, and that is where I learned to think about what can go wrong before writing the first line of code. Four months later I moved into development and, since then, I have taken on larger and larger responsibilities: first payment integrations, then the automation of the work done in more than 15 banks and, today, the supplier onboarding of a healthcare marketplace.',
+        'Alongside that, I am a partner in a property rental platform, which also taught me to see software from the side of those who depend on it to sell and to serve customers. That is why I try to understand the business as well as I understand the code. I am also completing a degree in Information Systems at UNISUL.',
+      ],
+      path: 'Career',
+    },
+    next: { experience: 'See experience', projects: 'See projects', skills: 'See skills' },
     resume: 'Download resume (PDF)',
     experience: {
       title: 'Experience',
       stack: 'Technologies',
+      done: 'Key contributions',
       jobs: [
         {
           role: 'Full Stack Developer',
           company: 'Astro 7',
           when: 'September 2026 to present, remote',
           about:
-            'I work on supplier onboarding for a B2B healthcare marketplace. Buyers invite suppliers to join the platform, and I develop what happens between the invitation and the supplier’s first access.',
+            'I develop the supplier onboarding journey of a B2B healthcare marketplace, from the invitation sent by the buyer to the supplier’s first access to the platform.',
           bullets: [
-            'I build REST APIs with Java and Spring Boot and user interfaces with Next.js and TypeScript.',
-            'I implemented the back end of the invitation flow, which generates a unique hash-based link and tracks the invitation status of each supplier.',
-            'I took ownership of the invitation flow for existing users, across the API and the front end.',
-            'I developed the supplier management screens, with bulk actions, filters and counters.',
-            'I take part in code reviews and in QA and sandbox validation before each production release.',
+            [
+              'Supplier invitations',
+              'I built the Java and Spring Boot back end that generates a unique hash-based link for each supplier and reports the status of every invitation.',
+            ],
+            [
+              'Suppliers who already have an account',
+              'I took ownership of this flow from the API to the interface, so that the system recognizes the existing registration instead of asking for a new one.',
+            ],
+            [
+              'Supplier management',
+              'I built Next.js screens with multiple selection, filters and counters, which let buyers act on several suppliers at once.',
+            ],
+            [
+              'Delivery with quality',
+              'I take part in code reviews and validate each change in QA and sandbox environments before it reaches production.',
+            ],
           ],
           stack: 'Java, Spring Boot, Next.js, React, TypeScript',
         },
@@ -63,12 +82,21 @@ export const home: Localized<Home> = {
           company: 'Facility Consignado',
           when: 'December 2025 to August 2026',
           about:
-            'The company sells payroll loans through several partner banks. Each bank has its own system, with its own screens and rules, and the team had to enter data by hand in each one. My job was to automate that work.',
+            'The company sells payroll loans through several partner banks, and the team had to enter the same data by hand in a different system for each bank. I was responsible for automating that work.',
           bullets: [
-            'I built more than 15 bots, one for each partner bank, averaging 2 minutes per run.',
-            'I automated credit margin checks, loan application entry and, for some banks, report downloads.',
-            'I mapped each bank’s business rules and supported integrations with banking systems.',
-            'I developed and maintained internal systems in C# and Java, with some Python.',
+            [
+              'More than 15 bots, all built by me',
+              'I developed one bot for each partner bank with C#, Selenium and Playwright, averaging 2 minutes per run.',
+            ],
+            [
+              'The process covered end to end',
+              'The bots check the customer’s credit margin, enter the loan application and, at some banks, download the reports.',
+            ],
+            [
+              'Business rules turned into code',
+              'Each bank has its own screens, fields and requirements. I mapped those differences and handled them in each automation.',
+            ],
+            ['Internal systems', 'I developed and maintained the company’s C# and Java systems, with MySQL and some Python.'],
           ],
           stack: 'C#, .NET, Java, Python, Selenium, Playwright, MySQL',
           demo: true,
@@ -77,10 +105,13 @@ export const home: Localized<Home> = {
           role: 'Software Developer',
           company: 'X.Digital Brasil',
           when: 'October to December 2025',
-          about: 'I moved to the development team after four months in quality assurance at the same company.',
+          about: 'I moved from quality to the development team in four months and started building the platform I used to test.',
           bullets: [
-            'I integrated Pix, Brazil’s instant payment system, and its payment webhooks through Efí Bank.',
-            'I worked with asynchronous queues to automate SSL certificate provisioning.',
+            [
+              'Instant payments',
+              'I integrated Pix, Brazil’s instant payment system, through Efí Bank, including the webhooks that confirm each payment.',
+            ],
+            ['SSL certificates without manual work', 'I worked with asynchronous queues that provision certificates automatically.'],
           ],
           stack: 'Node.js, React, TypeScript',
         },
@@ -88,10 +119,10 @@ export const home: Localized<Home> = {
           role: 'QA and Support Analyst',
           company: 'X.Digital Brasil',
           when: 'June to October 2025',
-          about: 'I tested the platform and worked between the support and engineering teams.',
+          about: 'I was responsible for testing the platform and worked as the technical link between support and engineering.',
           bullets: [
-            'I ran functional and regression tests and automated critical platform scenarios.',
-            'I documented recurring errors to make them easier for both teams to diagnose.',
+            ['Test automation', 'I ran functional and regression tests and automated the platform’s critical scenarios.'],
+            ['Faster diagnosis', 'I documented recurring errors, which made it easier for both teams to identify the cause of a problem.'],
           ],
           stack: 'Playwright, Selenium, Postman',
         },
@@ -142,12 +173,32 @@ export const home: Localized<Home> = {
     },
     skills: {
       title: 'Skills',
+      technical: 'Technical',
       rows: [
-        ['Back end', 'Java, Spring Boot, REST APIs, C#, .NET, Node.js, Python'],
-        ['Front end', 'React, Next.js, TypeScript'],
-        ['Databases', 'PostgreSQL, MySQL, SQL Server, Oracle SQL'],
-        ['Infrastructure', 'Docker, AWS (EC2, S3, IAM), GitHub Actions, CI/CD, Git'],
-        ['Testing', 'Playwright, Selenium, Postman'],
+        ['Back end', 'Java, Spring Boot, C#, .NET, Node.js, Python, REST APIs, webhooks and asynchronous queues'],
+        ['Front end', 'React, Next.js and TypeScript'],
+        ['Databases', 'PostgreSQL, MySQL, SQL Server and Oracle SQL'],
+        ['Automation and testing', 'Playwright, Selenium, Postman, functional and regression testing'],
+        ['Infrastructure', 'Docker, AWS (EC2, S3, IAM), GitHub Actions, CI/CD and Git'],
+        ['AI-assisted development', 'Claude Code and Codex'],
+      ],
+      personal: 'Personal',
+      traits: [
+        [
+          'Ownership',
+          'I take work from start to finish. At Facility I built all of the bots, and at Your Home I am responsible for the whole product, from the database to production.',
+        ],
+        [
+          'Business understanding',
+          'I have worked with credit, payments, healthcare and real estate, and I learn the rules of the business before turning them into code.',
+        ],
+        [
+          'Communication',
+          'I started as the link between support and engineering, so I can explain a technical problem to people who do not program.',
+        ],
+        ['Attention to quality', 'My background in QA makes me think about failures, tests and exceptions from the beginning.'],
+        ['Teamwork', 'I work with code reviews, shared standards and validation by other people before each release.'],
+        ['Adaptability', 'In a year and a half I have worked in four roles, with different languages, teams and industries.'],
       ],
     },
     education: {
@@ -161,30 +212,48 @@ export const home: Localized<Home> = {
   },
   pt: {
     navLabel: 'Seções',
-    nav: { experience: 'Experiência', projects: 'Projetos', contact: 'Contato' },
+    nav: { about: 'Sobre', experience: 'Experiência', projects: 'Projetos', skills: 'Competências' },
     role: 'Desenvolvedor Full Stack, com foco em Java e Spring Boot',
     place: 'Florianópolis, Brasil (UTC-3)',
-    summary: [
-      'Na Astro 7, desenvolvo APIs em Java e Spring Boot e interfaces em Next.js para o cadastro de fornecedores de um marketplace B2B de saúde.',
-      'Antes, criei mais de 15 robôs que automatizaram o trabalho nos sistemas dos bancos parceiros de uma empresa de crédito consignado. Também sou sócio da Your Home, plataforma de aluguel em Florianópolis, e desenvolvo todo o software. Comecei a carreira em qualidade de software.',
-    ],
+    about: {
+      title: 'Sobre mim',
+      text: [
+        'Sou desenvolvedor full stack, com foco em back-end Java, e trabalho com sistemas em que um erro afeta diretamente o negócio, como crédito, pagamentos e saúde.',
+        'Comecei a carreira em qualidade de software, testando o que outras pessoas desenvolviam, e foi assim que aprendi a pensar no que pode dar errado antes de escrever a primeira linha de código. Quatro meses depois, passei para o desenvolvimento e, desde então, venho assumindo responsabilidades cada vez maiores: primeiro, integrações de pagamento; depois, a automação do trabalho realizado em mais de 15 bancos; e, hoje, o cadastro de fornecedores de um marketplace de saúde.',
+        'Paralelamente, sou sócio de uma plataforma de aluguel de imóveis, experiência que também me ensinou a enxergar o software pelo lado de quem depende dele para vender e atender clientes. Por isso, procuro entender o negócio tão bem quanto entendo o código. Além disso, estou concluindo a graduação em Sistemas de Informação na UNISUL.',
+      ],
+      path: 'Trajetória',
+    },
+    next: { experience: 'Ver experiência profissional', projects: 'Ver projetos', skills: 'Ver competências' },
     resume: 'Baixar currículo (PDF)',
     experience: {
       title: 'Experiência profissional',
       stack: 'Tecnologias',
+      done: 'Principais entregas',
       jobs: [
         {
           role: 'Desenvolvedor Full Stack',
           company: 'Astro 7',
           when: 'Setembro de 2026 até o momento, remoto',
           about:
-            'Trabalho no cadastro de fornecedores de um marketplace B2B de saúde. Os compradores convidam fornecedores para a plataforma, e eu desenvolvo o que acontece entre o envio do convite e o primeiro acesso.',
+            'Desenvolvo a jornada de cadastro de fornecedores de um marketplace B2B de saúde, desde o convite enviado pelo comprador até o primeiro acesso do fornecedor à plataforma.',
           bullets: [
-            'Desenvolvo APIs REST em Java e Spring Boot e interfaces em Next.js e TypeScript.',
-            'Implementei o back-end do fluxo de convite, que gera um link único por hash e informa o status do convite de cada fornecedor.',
-            'Assumi o fluxo de convite para usuários que já têm conta, tanto na API quanto na interface.',
-            'Desenvolvi as telas de gestão de fornecedores, com ações em massa, filtros e contadores.',
-            'Participo das revisões de código e da validação em QA e sandbox antes de cada entrega em produção.',
+            [
+              'Convite de fornecedores',
+              'Desenvolvi em Java e Spring Boot o back-end que gera um link único por hash para cada fornecedor e informa a situação de cada convite.',
+            ],
+            [
+              'Fornecedores que já têm conta',
+              'Assumi esse fluxo por completo, da API à interface, para que o sistema reconheça o cadastro existente em vez de exigir um novo.',
+            ],
+            [
+              'Gestão de fornecedores',
+              'Desenvolvi em Next.js telas com seleção múltipla, filtros e contadores, que permitem ao comprador agir sobre vários fornecedores de uma só vez.',
+            ],
+            [
+              'Entrega com qualidade',
+              'Participo das revisões de código e valido cada mudança nos ambientes de QA e sandbox antes que ela chegue à produção.',
+            ],
           ],
           stack: 'Java, Spring Boot, Next.js, React, TypeScript',
         },
@@ -193,12 +262,21 @@ export const home: Localized<Home> = {
           company: 'Facility Consignado',
           when: 'Dezembro de 2025 a agosto de 2026',
           about:
-            'A empresa comercializa crédito consignado por meio de diversos bancos parceiros. Cada banco tem um sistema próprio, com telas e regras específicas, e a equipe precisava digitar os dados manualmente em cada um. Meu trabalho foi automatizar esse processo.',
+            'A empresa comercializa crédito consignado por meio de diversos bancos parceiros, e a equipe precisava digitar os mesmos dados manualmente em um sistema diferente para cada banco. Fui o responsável por automatizar esse trabalho.',
           bullets: [
-            'Criei mais de 15 robôs, um para cada banco parceiro, com tempo médio de 2 minutos por execução.',
-            'Automatizei a consulta de margem, a digitação de propostas e, em alguns bancos, o download de relatórios.',
-            'Mapeei as regras de negócio de cada banco e dei suporte a integrações com sistemas bancários.',
-            'Desenvolvi e mantive sistemas internos em C# e Java, com apoio de Python.',
+            [
+              'Mais de 15 robôs, todos desenvolvidos por mim',
+              'Criei um robô para cada banco parceiro, com C#, Selenium e Playwright e tempo médio de 2 minutos por execução.',
+            ],
+            [
+              'Processo automatizado de ponta a ponta',
+              'Os robôs consultam a margem do cliente, digitam a proposta e, em alguns bancos, também baixam os relatórios.',
+            ],
+            [
+              'Regras de negócio transformadas em código',
+              'Cada banco tem telas, campos e exigências próprias. Mapeei essas diferenças e tratei cada uma delas nas automações.',
+            ],
+            ['Sistemas internos', 'Desenvolvi e mantive sistemas da empresa em C# e Java, com MySQL e apoio de Python.'],
           ],
           stack: 'C#, .NET, Java, Python, Selenium, Playwright, MySQL',
           demo: true,
@@ -207,10 +285,11 @@ export const home: Localized<Home> = {
           role: 'Desenvolvedor de Software',
           company: 'X.Digital Brasil',
           when: 'Outubro a dezembro de 2025',
-          about: 'Passei para o time de desenvolvimento após quatro meses na área de qualidade da mesma empresa.',
+          about:
+            'Passei da área de qualidade para o time de desenvolvimento em quatro meses e comecei a construir a plataforma que antes eu testava.',
           bullets: [
-            'Integrei pagamentos via Pix e os webhooks de pagamento do Efí Bank.',
-            'Trabalhei com filas assíncronas para provisionar certificados SSL automaticamente.',
+            ['Pagamentos instantâneos', 'Integrei o Pix por meio do Efí Bank, incluindo os webhooks que confirmam cada pagamento.'],
+            ['Certificados SSL sem trabalho manual', 'Trabalhei com filas assíncronas que provisionam os certificados automaticamente.'],
           ],
           stack: 'Node.js, React, TypeScript',
         },
@@ -218,10 +297,13 @@ export const home: Localized<Home> = {
           role: 'Analista de QA e Suporte',
           company: 'X.Digital Brasil',
           when: 'Junho a outubro de 2025',
-          about: 'Testava a plataforma e fazia a ponte entre os times de suporte e engenharia.',
+          about: 'Fui responsável pelos testes da plataforma e atuei como ligação técnica entre o suporte e a engenharia.',
           bullets: [
-            'Executei testes funcionais e regressivos e automatizei cenários críticos da plataforma.',
-            'Documentei erros recorrentes para facilitar o diagnóstico pelos dois times.',
+            ['Automação de testes', 'Executei testes funcionais e regressivos e automatizei os cenários críticos da plataforma.'],
+            [
+              'Diagnóstico mais simples',
+              'Documentei os erros recorrentes, o que facilitou para os dois times identificar a causa de cada problema.',
+            ],
           ],
           stack: 'Playwright, Selenium, Postman',
         },
@@ -271,13 +353,36 @@ export const home: Localized<Home> = {
       ],
     },
     skills: {
-      title: 'Competências técnicas',
+      title: 'Competências',
+      technical: 'Técnicas',
       rows: [
-        ['Back-end', 'Java, Spring Boot, APIs REST, C#, .NET, Node.js, Python'],
-        ['Front-end', 'React, Next.js, TypeScript'],
-        ['Bancos de dados', 'PostgreSQL, MySQL, SQL Server, Oracle SQL'],
-        ['Infraestrutura', 'Docker, AWS (EC2, S3, IAM), GitHub Actions, CI/CD, Git'],
-        ['Testes', 'Playwright, Selenium, Postman'],
+        ['Back-end', 'Java, Spring Boot, C#, .NET, Node.js, Python, APIs REST, webhooks e filas assíncronas'],
+        ['Front-end', 'React, Next.js e TypeScript'],
+        ['Bancos de dados', 'PostgreSQL, MySQL, SQL Server e Oracle SQL'],
+        ['Automação e testes', 'Playwright, Selenium, Postman, testes funcionais e regressivos'],
+        ['Infraestrutura', 'Docker, AWS (EC2, S3, IAM), GitHub Actions, CI/CD e Git'],
+        ['Desenvolvimento com IA', 'Claude Code e Codex'],
+      ],
+      personal: 'Comportamentais',
+      traits: [
+        [
+          'Responsabilidade',
+          'Conduzo o trabalho do início ao fim. Na Facility, desenvolvi todos os robôs e, na Your Home, respondo pelo produto inteiro, do banco de dados à produção.',
+        ],
+        [
+          'Visão de negócio',
+          'Já trabalhei com crédito, pagamentos, saúde e imóveis, e procuro entender as regras do negócio antes de transformá-las em código.',
+        ],
+        [
+          'Comunicação',
+          'Comecei como ligação entre o suporte e a engenharia e, por isso, consigo explicar um problema técnico para quem não programa.',
+        ],
+        ['Atenção à qualidade', 'A experiência em QA me faz pensar em falhas, testes e exceções desde o início do desenvolvimento.'],
+        [
+          'Trabalho em equipe',
+          'Trabalho com revisão de código, padrões compartilhados e validação por outras pessoas antes de cada entrega.',
+        ],
+        ['Adaptação', 'Em um ano e meio, atuei em quatro funções, com linguagens, times e setores diferentes.'],
       ],
     },
     education: {

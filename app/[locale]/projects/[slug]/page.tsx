@@ -46,6 +46,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
   return (
     <article className="case" id="content" tabIndex={-1}>
       <header className="wrap case-head">
+        <Link className="back" href={`/${locale}#projects`}>
+          <Icon name="left" /> {t.all}
+        </Link>
         <h1>{project.name}</h1>
         <p className="lead">{project.summary[locale]}</p>
         <dl>

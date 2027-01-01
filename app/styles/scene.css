@@ -528,6 +528,9 @@
   }
 }
 @media (max-width: 53rem) {
+  .scene {
+    --water: 5rem;
+  }
   .sky::after {
     background: linear-gradient(#0a142800 20%, #0a142870 50%, #0a142866 76%, #0a142800 92%);
   }
