@@ -38,7 +38,7 @@ export const home: Localized<Home> = {
     about: {
       title: 'About me',
       text: [
-        'I am a full stack developer focused on Java back ends, and I work on systems where a mistake directly affects the business, such as credit, payments and healthcare.',
+        'I am a full stack developer focused on Java back ends, and I work on systems where a mistake directly affects the business, such as credit, payments, healthcare and the public sector.',
         'I started my career in software quality, testing what other people built, and that is where I learned to think about what can go wrong before writing the first line of code. Four months later I moved into development and, since then, I have taken on larger and larger responsibilities: first payment integrations, then the automation of the work done in more than 15 banks and, today, the supplier onboarding of a healthcare marketplace.',
         'Alongside that, I am a partner in a property rental platform, which also taught me to see software from the side of those who depend on it to sell and to serve customers. That is why I try to understand the business as well as I understand the code. I am also completing a degree in Information Systems at UNISUL.',
       ],
@@ -119,8 +119,13 @@ export const home: Localized<Home> = {
           role: 'QA and Support Analyst',
           company: 'X.Digital Brasil',
           when: 'June to October 2025',
-          about: 'I was responsible for testing the platform and worked as the technical link between support and engineering.',
+          about:
+            'The company issues digital certificates and serves government agencies through public tenders. I was responsible for testing the platform and worked as the technical link between clients, support and engineering.',
           bullets: [
+            [
+              'Support for government agencies',
+              'I helped government agencies configure their digital certificates. The company’s clients include Brazil’s Office of the Attorney General (AGU), the Superior Electoral Court (TSE) and Prodam, the technology company of the City of São Paulo.',
+            ],
             ['Test automation', 'I ran functional and regression tests and automated the platform’s critical scenarios.'],
             ['Faster diagnosis', 'I documented recurring errors, which made it easier for both teams to identify the cause of a problem.'],
           ],
@@ -194,7 +199,7 @@ export const home: Localized<Home> = {
         ],
         [
           'Communication',
-          'I started as the link between support and engineering, so I can explain a technical problem to people who do not program.',
+          'I started my career supporting government agencies and linking support to engineering, so I can explain a technical problem to people who do not program.',
         ],
         ['Attention to quality', 'My background in QA makes me think about failures, tests and exceptions from the beginning.'],
         ['Teamwork', 'I work with code reviews, shared standards and validation by other people before each release.'],
@@ -218,7 +223,7 @@ export const home: Localized<Home> = {
     about: {
       title: 'Sobre mim',
       text: [
-        'Sou desenvolvedor full stack, com foco em back-end Java, e trabalho com sistemas em que um erro afeta diretamente o negócio, como crédito, pagamentos e saúde.',
+        'Sou desenvolvedor full stack, com foco em back-end Java, e trabalho com sistemas em que um erro afeta diretamente o negócio, como crédito, pagamentos, saúde e setor público.',
         'Comecei a carreira em qualidade de software, testando o que outras pessoas desenvolviam, e foi assim que aprendi a pensar no que pode dar errado antes de escrever a primeira linha de código. Quatro meses depois, passei para o desenvolvimento e, desde então, venho assumindo responsabilidades cada vez maiores: primeiro, integrações de pagamento; depois, a automação do trabalho realizado em mais de 15 bancos; e, hoje, o cadastro de fornecedores de um marketplace de saúde.',
         'Paralelamente, sou sócio de uma plataforma de aluguel de imóveis, experiência que também me ensinou a enxergar o software pelo lado de quem depende dele para vender e atender clientes. Por isso, procuro entender o negócio tão bem quanto entendo o código. Além disso, estou concluindo a graduação em Sistemas de Informação na UNISUL.',
       ],
@@ -297,8 +302,13 @@ export const home: Localized<Home> = {
           role: 'Analista de QA e Suporte',
           company: 'X.Digital Brasil',
           when: 'Junho a outubro de 2025',
-          about: 'Fui responsável pelos testes da plataforma e atuei como ligação técnica entre o suporte e a engenharia.',
+          about:
+            'A empresa emite certificados digitais e atende órgãos públicos por meio de licitações. Fui responsável pelos testes da plataforma e atuei como ligação técnica entre os clientes, o suporte e a engenharia.',
           bullets: [
+            [
+              'Atendimento a órgãos públicos',
+              'Dei suporte a órgãos públicos na configuração dos certificados digitais. Entre os clientes da empresa estão a Advocacia-Geral da União (AGU), o Tribunal Superior Eleitoral (TSE) e a Prodam, empresa de tecnologia da Prefeitura de São Paulo.',
+            ],
             ['Automação de testes', 'Executei testes funcionais e regressivos e automatizei os cenários críticos da plataforma.'],
             [
               'Diagnóstico mais simples',
@@ -375,7 +385,7 @@ export const home: Localized<Home> = {
         ],
         [
           'Comunicação',
-          'Comecei como ligação entre o suporte e a engenharia e, por isso, consigo explicar um problema técnico para quem não programa.',
+          'Comecei a carreira atendendo órgãos públicos e fazendo a ligação entre o suporte e a engenharia; por isso, consigo explicar um problema técnico para quem não programa.',
         ],
         ['Atenção à qualidade', 'A experiência em QA me faz pensar em falhas, testes e exceções desde o início do desenvolvimento.'],
         [
